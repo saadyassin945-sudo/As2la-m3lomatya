@@ -1,0 +1,1903 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1, user-scalable=no" />
+<title>Nursing Informatics QBank</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg1:#16191f;--bg2:#16191f;--bg3:#16191f;
+  --bg-card:#1f242d;--bg-surface:#252b36;--border-card:#323946;
+  --primary:#6c92b8;--primary-dark:#54779c;--accent:#b89c5e;
+  --orange:#d9822b;--orange-soft:rgba(217,130,43,0.14);--orange-border:rgba(217,130,43,0.65);
+  --danger:#b86565;--success:#5c946b;
+  --text:#d5dbe3;--muted:#9aa4b2;--radius:16px;
+  --shadow:0 4px 14px rgba(0,0,0,0.28);--glow:none;--max-width:600px
+}
+body.light{
+  --bg1:#d8dde3;--bg2:#d8dde3;--bg3:#d8dde3;
+  --bg-card:#e5e8ec;--bg-surface:#eceef1;--border-card:#c2c9d2;
+  --primary:#456888;--primary-dark:#375470;--accent:#9a7b3e;
+  --orange:#c96a16;--orange-soft:rgba(201,106,22,0.12);--orange-border:rgba(201,106,22,0.65);
+  --danger:#9a4b4b;--success:#3f6e49;
+  --text:#2c323b;--muted:#4e5764;
+  --shadow:0 2px 10px rgba(30,41,59,0.08);--glow:none;
+  background:#d8dde3!important;background-image:none!important;animation:none!important
+}
+body{font-family:"Segoe UI","Cairo","Tahoma",sans-serif;background:var(--bg1);min-height:100vh;color:var(--text);display:flex;flex-direction:column;align-items:center;padding:12px 10px;transition:background .4s,color .3s}
+.app{width:100%;max-width:var(--max-width);position:relative;z-index:1}
+.top-header{text-align:center;padding:8px 0 4px}
+.top-header h1{font-size:1.8rem;font-weight:800;color:var(--text)}
+.top-header .sub{font-size:.9rem;color:var(--primary);font-weight:600}
+.top-header .creator{font-size:.7rem;color:var(--muted);margin-top:4px}
+.top-header .creator .name{color:var(--text);font-weight:700}
+.theme-toggle-wrap{display:flex;justify-content:flex-end;margin-bottom:6px}
+.theme-toggle{display:flex;background:var(--bg-card);border:1px solid var(--border-card);border-radius:30px;padding:3px;gap:2px}
+.theme-toggle button{background:transparent;border:none;padding:4px 14px;border-radius:30px;font-size:.8rem;color:var(--muted);cursor:pointer;transition:.3s}
+.theme-toggle button.active{background:var(--primary);color:#eceef1;font-weight:700}
+
+.card{background:var(--bg-card);border:1px solid var(--border-card);border-radius:var(--radius);box-shadow:var(--shadow);padding:16px 14px;margin-bottom:14px;transition:transform .2s,background .3s,border .3s;color:var(--text)}
+.card.exam-card{border:1.5px solid var(--orange-border)!important}
+.card-title{margin:0 0 12px;font-size:1rem;border-inline-start:3px solid var(--primary);padding-inline-start:10px;font-weight:600;display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap}
+.card-title i{color:var(--accent);margin-left:6px}
+.card-title .select-all-btn{background:var(--bg-surface);border:1px solid var(--border-card);color:var(--text);border-radius:10px;padding:3px 10px;font-size:.72rem;cursor:pointer;transition:.2s;font-weight:600}
+.card-title .select-all-btn:hover{background:var(--primary);color:#eceef1;border-color:var(--primary)}
+
+.action-icons{display:flex;justify-content:space-around;gap:6px;flex-wrap:wrap}
+.action-icon{display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer;padding:6px 14px;border-radius:12px;border:1.5px solid transparent;background:transparent;color:var(--muted);font-size:.7rem;font-weight:600;min-width:56px}
+.action-icon .icon{font-size:1.5rem}
+.action-icon .label{font-size:.55rem}
+.action-icon.active{border-color:var(--primary);background:var(--bg-surface);color:var(--text)}
+.sub-options{display:none;padding:8px 10px;margin-top:6px;background:var(--bg-surface);border-radius:12px;border:1px solid var(--border-card);flex-wrap:wrap;gap:6px;justify-content:center}
+.sub-options.show{display:flex}
+.sub-options .action-btn{border:1px solid var(--border-card);background:var(--bg-card);border-radius:12px;padding:5px 16px;font-size:.75rem;font-weight:600;color:var(--muted);cursor:pointer;transition:all .2s;display:inline-flex;align-items:center;gap:4px;white-space:nowrap}
+.sub-options .action-btn.active{border-color:var(--primary);background:var(--primary);color:#eceef1}
+
+.section-list{display:flex;flex-direction:column;gap:10px}
+.lecture-group{border:1px solid var(--border-card);border-radius:12px;background:var(--bg-surface);overflow:hidden}
+.lecture-header{display:flex;align-items:center;justify-content:space-between;padding:10px;gap:8px;cursor:pointer;background:var(--bg-surface);border-bottom:1px solid transparent}
+.lecture-group.expanded .lecture-header{border-bottom-color:var(--border-card)}
+.lec-check-wrap{display:inline-flex;align-items:center;justify-content:center;padding:3px;cursor:pointer;flex-shrink:0}
+.lec-check{width:19px;height:19px;border-radius:5px;border:1.5px solid var(--muted);display:inline-flex;align-items:center;justify-content:center;font-size:.68rem;color:#eceef1;background:var(--bg-card)}
+.lecture-header.active .lec-check{background:var(--primary);border-color:var(--primary)}
+.lecture-header.partial .lec-check{background:var(--accent);border-color:var(--accent)}
+.lec-title-wrap{flex:1;min-width:0;text-align:right}
+.lec-title{font-size:.88rem;font-weight:700;line-height:1.4;color:var(--text);display:block}
+.lec-sub-meta{font-size:.72rem;color:var(--muted);margin-top:2px;display:block}
+.lec-actions{display:flex;align-items:center;gap:5px;flex-shrink:0}
+.lec-expand-icon{color:var(--muted);font-size:.82rem;transition:transform .2s;margin-inline-start:2px}
+.lecture-group.expanded .lec-expand-icon{transform:rotate(180deg)}
+.lecture-parts{display:none;flex-direction:column;gap:6px;padding:8px;background:var(--bg-card)}
+.lecture-group.expanded .lecture-parts{display:flex}
+
+.section-item{display:flex;align-items:center;justify-content:space-between;border:1px solid var(--border-card);border-radius:10px;padding:8px 10px;cursor:pointer;transition:all .15s;font-size:.85rem;color:var(--text);gap:7px;background:var(--bg-surface)}
+.section-item.active{border-color:var(--primary)}
+.section-item.exam-part{border-color:var(--orange-border)}
+.part-check-btn{width:19px;height:19px;border-radius:5px;border:1.5px solid var(--muted);background:var(--bg-card);color:transparent;display:inline-flex;align-items:center;justify-content:center;font-size:.65rem;cursor:pointer;flex-shrink:0}
+.section-item.active .part-check-btn{background:var(--primary);border-color:var(--primary);color:#eceef1}
+.section-item .sec-title{flex:1;min-width:0;text-align:right;cursor:pointer;display:flex;flex-direction:column;gap:2px}
+.section-item .part-ar{direction:rtl;text-align:right;font-size:.84rem;font-weight:700;color:var(--text)}
+.section-item.exam-part .part-ar{color:var(--orange)}
+.section-item .part-en{direction:ltr;text-align:left;font-size:.74rem;color:var(--muted);font-weight:600}
+.part-btns{display:flex;align-items:center;gap:5px;flex-shrink:0}
+.play-part-btn{background:var(--primary);border:none;color:#eceef1;cursor:pointer;font-size:.72rem;padding:4px 8px;border-radius:8px;display:inline-flex;align-items:center;gap:3px;font-weight:700}
+.section-item .cnt,.lecture-header .cnt{background:var(--bg-card);border:1px solid var(--border-card);color:var(--text);border-radius:20px;padding:2px 8px;font-size:.7rem;font-weight:700;min-width:32px;text-align:center}
+.lecture-header .info-btn,.section-item .info-btn{background:none;border:none;color:var(--muted);cursor:pointer;font-size:1rem;padding:0 4px}
+.lecture-header .info-btn:hover,.section-item .info-btn:hover{color:var(--primary)}
+
+#section-explanation{margin-top:12px;padding:16px;background:var(--bg-surface);border-radius:var(--radius);border:1px solid var(--border-card);display:none}
+#section-explanation.show{display:block}
+.explain-header{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+.explain-controls{display:flex;gap:6px;align-items:center}
+.explain-controls .lang-btn{background:var(--bg-card);border:1px solid var(--border-card);color:var(--muted);padding:4px 10px;border-radius:20px;font-size:.7rem;cursor:pointer;font-weight:600}
+.explain-controls .lang-btn.active{border-color:var(--primary);background:var(--primary);color:#eceef1}
+.explain-controls .close-explain{background:none;border:none;color:var(--muted);font-size:1.2rem;cursor:pointer}
+.explain-controls .close-explain:hover{color:var(--danger)}
+#explain-text{font-size:.9rem;line-height:2;color:var(--text);background:var(--bg-card);padding:12px;border-radius:10px;min-height:60px;white-space:pre-wrap;border:1px solid var(--border-card)}
+#explain-text.en{direction:ltr;text-align:left}
+#explain-text.ar{direction:rtl;text-align:right}
+
+.big-btn{width:100%;padding:14px;border:none;border-radius:12px;background:var(--primary);color:#eceef1;font-size:1rem;font-weight:700;cursor:pointer;box-shadow:var(--shadow);transition:all .15s;position:relative;overflow:hidden;margin-bottom:14px}
+.big-btn.secondary{background:var(--bg-surface);color:var(--text);border:1px solid var(--border-card)}
+.big-btn.warn{background:var(--accent);color:#eceef1}
+.big-btn.danger{background:var(--danger);color:#eceef1}
+.big-btn:disabled{opacity:.5;cursor:not-allowed}
+
+.stats-row{display:flex;justify-content:space-around;gap:8px;text-align:center;margin:6px 0}
+.stats-row .stat .num{font-size:1.4rem;font-weight:800;color:var(--text)}
+.stats-row .stat .lbl{font-size:.7rem;color:var(--muted)}
+.progress-stats{display:flex;align-items:center;gap:16px}
+.progress-ring{position:relative;width:70px;height:70px;flex-shrink:0}
+.progress-ring svg{transform:rotate(-90deg);width:70px;height:70px}
+.progress-ring .bg{fill:none;stroke:var(--border-card);stroke-width:6}
+.progress-ring .fg{fill:none;stroke:var(--primary);stroke-width:6;stroke-linecap:round;stroke-dasharray:176;stroke-dashoffset:176;transition:stroke-dashoffset .6s}
+.progress-ring .center-text{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:.9rem;font-weight:700;color:var(--text)}
+.weak-link{margin-top:10px;font-size:.75rem;color:var(--muted);cursor:pointer;display:flex;align-items:center;gap:6px}
+.weak-link i{color:var(--accent)}
+.action-row-bottom{display:flex;gap:8px;margin-top:10px}
+.action-row-bottom .big-btn{flex:1;font-size:.75rem;padding:8px;margin-top:0;margin-bottom:0}
+
+#screen-quiz,#screen-results{display:none}
+#screen-quiz.active,#screen-results.active{display:block}
+.quiz-meta{display:flex;justify-content:space-between;align-items:center;font-size:.75rem;color:var(--muted);margin-bottom:8px}
+#timer-badge{font-weight:600;font-size:.8rem;background:var(--bg-card);padding:2px 12px;border-radius:30px;border:1px solid var(--border-card);color:var(--text)}
+#timer-badge.warn{background:rgba(184,156,94,0.18);border-color:var(--accent);color:var(--accent)}
+#timer-badge.danger{background:rgba(184,101,101,0.2);border-color:var(--danger);color:var(--danger);animation:pulse .7s infinite alternate}
+@keyframes pulse{0%{opacity:1}100%{opacity:.5}}
+.progress-wrap{background:var(--border-card);border-radius:30px;height:4px;overflow:hidden;margin-bottom:12px}
+.progress-bar{height:100%;background:var(--primary);width:0%;transition:width .3s}
+
+.quiz-part-nav{display:flex;align-items:center;gap:6px;margin-bottom:10px;background:var(--bg-card);border:1px solid var(--border-card);padding:6px 8px;border-radius:12px}
+.part-nav-btn{background:var(--bg-surface);border:1px solid var(--border-card);color:var(--text);border-radius:8px;padding:6px 9px;font-size:.76rem;font-weight:700;cursor:pointer;flex-shrink:0}
+.part-nav-btn:disabled{opacity:.4;cursor:not-allowed}
+.part-select{flex:1;min-width:0;background:var(--bg-surface);color:var(--text);border:1px solid var(--border-card);border-radius:8px;padding:6px 8px;font-size:.8rem;font-weight:600;font-family:inherit}
+
+.grid-toggle-btn{background:var(--bg-surface);border:1px solid var(--border-card);color:var(--text);padding:3px 10px;border-radius:20px;font-size:.75rem;cursor:pointer;display:inline-flex;align-items:center;gap:4px;font-weight:600;transition:.2s}
+.grid-toggle-btn:hover{border-color:var(--primary)}
+#questions-grid-container{margin-bottom:12px;padding:12px;background:var(--bg-card);border-radius:12px;border:1px solid var(--border-card);display:none}
+#questions-grid-container.show{display:block}
+.grid-title{font-size:.75rem;color:var(--muted);margin-bottom:8px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px}
+.q-grid-scroll{max-height:240px;overflow-y:auto;padding-inline-end:4px}
+.q-grid-group-title{font-size:.75rem;font-weight:700;color:var(--text);margin:8px 0 5px;padding-bottom:3px;border-bottom:1px solid var(--border-card);direction:ltr;text-align:left}
+.q-grid-group-title:first-child{margin-top:0}
+.q-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(36px,1fr));gap:6px;direction:ltr}
+.grid-btn{width:100%;height:34px;display:flex;align-items:center;justify-content:center;border-radius:8px;font-size:.8rem;font-weight:700;border:1px solid var(--border-card);background:var(--bg-surface);color:var(--text);cursor:pointer;transition:all .15s;position:relative}
+.grid-btn:hover{border-color:var(--primary)}
+.grid-btn.exam-grid-btn{border:1.5px solid var(--orange-border)!important;color:var(--orange)!important}
+.grid-btn.exam-grid-btn::after{content:"";position:absolute;top:3px;right:3px;width:5px;height:5px;border-radius:50%;background:var(--orange)}
+.grid-btn.current{border:2px solid var(--primary)!important;box-shadow:0 0 8px rgba(108,146,184,0.45);font-weight:900}
+.grid-btn.answered-correct{background:var(--success)!important;border-color:var(--success)!important;color:#eceef1!important}
+.grid-btn.answered-wrong{background:var(--danger)!important;border-color:var(--danger)!important;color:#eceef1!important}
+
+.q-header{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;flex-wrap:wrap}
+.q-tag{display:inline-flex;align-items:center;gap:4px;flex-wrap:wrap;background:var(--bg-surface);color:var(--text);font-size:.68rem;font-weight:700;padding:3px 12px;border-radius:30px;border:1px solid var(--border-card)}
+.q-tag.exam-tag{background:var(--orange-soft);color:var(--orange);border-color:var(--orange-border)}
+.tf-badge{display:inline-block;font-size:.6rem;font-weight:700;padding:1px 8px;border-radius:12px;margin-right:4px;background:var(--bg-card);color:var(--primary);border:1px solid var(--border-card)}
+.exam-badge{display:inline-block;font-size:.6rem;font-weight:800;padding:1px 8px;border-radius:12px;margin-right:4px;background:var(--orange);color:#fff}
+
+.q-en{font-size:1.04rem;font-weight:700;color:var(--text);margin-bottom:8px;line-height:1.65;direction:ltr;text-align:left;word-wrap:break-word}
+.q-en.exam-q{color:var(--orange)}
+.q-ar{font-size:.95rem;color:var(--text);background:var(--bg-surface);border-inline-start:3px solid var(--primary);padding:9px 11px;border-radius:8px;margin-bottom:14px;line-height:1.75;font-weight:600;direction:rtl;text-align:right;word-wrap:break-word}
+.q-ar.exam-q-ar{border-inline-start-color:var(--orange);color:var(--orange)}
+
+.options{display:flex;flex-direction:column;gap:8px}
+.option{display:flex;flex-direction:column;align-items:stretch;gap:4px;border:1px solid var(--border-card);border-radius:12px;padding:10px 14px;cursor:pointer;transition:all .15s;background:var(--bg-surface);direction:ltr}
+.opt-top-row{display:flex;align-items:center;justify-content:space-between;gap:8px;direction:ltr}
+.option .opt-en{font-weight:700;color:var(--text);font-size:.94rem;flex:1;direction:ltr;text-align:left}
+.option .opt-ar{color:var(--muted);font-size:.86rem;font-weight:600;direction:rtl;text-align:right}
+.option .mark{font-size:1rem;width:22px;text-align:center;flex-shrink:0}
+.option.selected{border:2px solid var(--primary);background:var(--bg-surface)}
+.option.correct{border:2px solid var(--success);background:rgba(63,110,73,0.14)}
+.option.wrong{border:2px solid var(--danger);background:rgba(154,75,75,0.14)}
+.option.disabled{cursor:default;opacity:.88}
+
+.feedback-box{margin-top:12px;padding:12px;border-radius:12px;font-size:.85rem;line-height:1.6;background:var(--bg-surface);color:var(--text);border:1px solid var(--border-card)}
+.feedback-box.correct{border-inline-start:4px solid var(--success)}
+.feedback-box.wrong{border-inline-start:4px solid var(--danger)}
+.feedback-box .fb-title{font-weight:700;margin-bottom:4px}
+.nav-row{display:flex;gap:8px;margin-top:12px}
+.nav-row .big-btn{flex:1;margin-top:0;margin-bottom:0;font-size:.85rem;padding:10px}
+
+.score-circle{width:120px;height:120px;border-radius:50%;margin:8px auto 14px;display:flex;align-items:center;justify-content:center;flex-direction:column;background:conic-gradient(var(--primary) calc(var(--pct)*1%),var(--border-card) 0);position:relative}
+.score-circle::before{content:"";position:absolute;width:90px;height:90px;background:var(--bg-card);border-radius:50%;opacity:1}
+.score-circle .pct{position:relative;font-size:1.8rem;font-weight:900;color:var(--text)}
+.score-circle .lbl{position:relative;font-size:.7rem;color:var(--muted)}
+.mistake-item{border:1px solid var(--border-card);border-radius:12px;padding:12px;margin-bottom:10px;background:var(--bg-surface)}
+.mistake-item.exam-mistake{border-color:var(--orange-border);background:var(--orange-soft)}
+.mistake-item .m-q{font-weight:700;margin-bottom:2px;direction:ltr;text-align:left}
+.mistake-item.exam-mistake .m-q{color:var(--orange)}
+.mistake-item .m-you{color:var(--danger);font-size:.8rem}
+.mistake-item .m-correct{color:var(--success);font-size:.8rem}
+.mistake-toggle{background:none;border:1px solid var(--border-card);border-radius:8px;padding:4px 12px;cursor:pointer;color:var(--text);font-size:.75rem;margin-top:6px}
+.mistake-detail{margin-top:10px;border:1px solid var(--border-card);border-radius:10px;padding:12px;background:var(--bg-card);direction:ltr;text-align:left}
+.mistake-detail .opt-row{display:flex;align-items:center;justify-content:space-between;padding:4px 0;border-bottom:1px solid var(--border-card)}
+.mistake-detail .opt-row:last-child{border-bottom:none}
+.mistake-detail .opt-label{flex:1}
+.mistake-detail .opt-status{font-size:1rem;margin-left:8px}
+
+.hidden{display:none!important}
+footer{text-align:center;color:var(--muted);font-size:.7rem;margin-top:20px;margin-bottom:8px;opacity:.7}
+footer .name{color:var(--primary);font-weight:700}
+.word-en{display:inline-block;cursor:default;transition:background .15s,transform .1s;padding:1px 2px;border-radius:4px;direction:ltr}
+.word-en:active{background:rgba(108,146,184,0.2);transform:scale(.97)}
+.word-en.speaking{background:rgba(184,156,94,0.3);box-shadow:0 0 8px rgba(184,156,94,0.25)}
+.speech-hint{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--bg-card);color:var(--text);padding:6px 18px;border-radius:30px;font-size:.8rem;pointer-events:none;opacity:0;transition:opacity .3s;z-index:999;border:1px solid var(--border-card)}
+.speech-hint.show{opacity:1}
+.ripple{position:absolute;border-radius:50%;background:rgba(255,255,255,0.22);transform:scale(0);animation:rippleAnim .5s linear;pointer-events:none}
+body.light .ripple{background:rgba(0,0,0,0.1)}
+@keyframes rippleAnim{to{transform:scale(3);opacity:0}}
+
+/* PDF Export UI & Print Layout */
+.pdf-all-btn{background:var(--bg-surface);border:1px solid var(--border-card);color:var(--danger);border-radius:10px;padding:3px 10px;font-size:.72rem;cursor:pointer;transition:.15s;font-weight:700;display:inline-flex;align-items:center;gap:4px}
+.pdf-all-btn:hover{background:var(--danger);color:#eceef1;border-color:var(--danger)}
+.pdf-btn{background:var(--bg-card);border:1px solid var(--border-card);color:var(--danger);cursor:pointer;font-size:.72rem;padding:4px 7px;border-radius:8px;display:inline-flex;align-items:center;gap:3px;font-weight:700;transition:.15s;flex-shrink:0}
+.pdf-btn:hover{background:var(--danger);color:#eceef1;border-color:var(--danger)}
+.pdf-modal-backdrop{position:fixed;inset:0;background:rgba(0,0,0,0.62);display:none;align-items:center;justify-content:center;z-index:1000;padding:16px}
+.pdf-modal-backdrop.show{display:flex}
+.pdf-modal{width:100%;max-width:440px;background:var(--bg-card);border:1px solid var(--border-card);border-radius:16px;padding:18px 16px;color:var(--text);box-shadow:var(--shadow)}
+.pdf-modal-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;padding-bottom:8px;border-bottom:1px solid var(--border-card)}
+.pdf-modal-title{font-size:1rem;font-weight:800;display:flex;align-items:center;gap:8px;color:var(--text)}
+.pdf-modal-title i{color:var(--danger)}
+.pdf-modal-close{background:none;border:none;color:var(--muted);font-size:1.2rem;cursor:pointer;padding:4px}
+.pdf-modal-sub{font-size:.82rem;color:var(--muted);margin-bottom:12px;line-height:1.5}
+.pdf-opt-group{margin-bottom:12px}
+.pdf-opt-label{font-size:.78rem;font-weight:700;margin-bottom:6px;display:block;color:var(--text)}
+.pdf-radio-list{display:flex;flex-direction:column;gap:6px}
+.pdf-radio-item,.pdf-check-row{display:flex;align-items:center;gap:8px;padding:8px 10px;border:1px solid var(--border-card);border-radius:10px;cursor:pointer;font-size:.82rem;background:var(--bg-surface);color:var(--text)}
+.pdf-radio-item input,.pdf-check-row input{accent-color:var(--primary);cursor:pointer;width:16px;height:16px}
+.pdf-progress-wrap{display:none;margin:10px 0 12px;padding:10px;border-radius:10px;background:var(--bg-surface);border:1px solid var(--border-card)}
+.pdf-progress-wrap.show{display:block}
+.pdf-progress-text{font-size:.78rem;margin-bottom:6px;font-weight:700;color:var(--primary);text-align:center}
+.pdf-progress-track{height:6px;border-radius:10px;background:var(--border-card);overflow:hidden}
+.pdf-progress-fill{height:100%;width:0%;background:var(--primary);transition:width .2s}
+.pdf-actions{display:flex;flex-direction:column;gap:8px;margin-top:8px}
+.pdf-actions .big-btn{margin-bottom:0;padding:11px;font-size:.9rem}
+
+#print-area{display:none;background:#fff;color:#1e293b;direction:rtl;font-family:"Tahoma","Segoe UI","Cairo",sans-serif}
+.pdf-page-box{width:1400px;background:#fff;color:#1e293b;padding:16px 22px;font-family:"Tahoma","Segoe UI","Cairo",sans-serif;direction:rtl}
+.pdf-doc-header{border:1.5px solid #375470;border-radius:8px;padding:8px 12px;margin-bottom:8px;background:#f1f5f9;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px}
+.pdf-doc-header h2{font-size:20px;color:#1e293b;margin:0}
+.pdf-doc-header .pdf-meta{font-size:14px;color:#475569}
+.pdf-q-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;align-items:start;direction:ltr}
+.pdf-part-banner{grid-column:1 / -1;background:#e2e8f0;border-inline-start:4px solid #375470;border-radius:6px;padding:5px 10px;margin:2px 0;display:flex;justify-content:space-between;align-items:center;gap:8px;break-inside:avoid;page-break-inside:avoid}
+.pdf-part-banner .pb-en{direction:ltr;text-align:left;font-size:20px;font-weight:800;color:#1e293b}
+.pdf-part-banner .pb-ar{direction:rtl;text-align:right;font-size:16px;color:#475569;font-weight:700}
+.pdf-q-card{border:1px solid #cbd5e1;border-radius:8px;padding:8px 10px;background:#fff;break-inside:avoid;page-break-inside:avoid}
+.pdf-q-card.pdf-exam-card{border:1.5px solid #d97706;background:#fffbeb}
+.pdf-q-en{direction:ltr;text-align:left;unicode-bidi:isolate;font-size:20px;font-weight:700;color:#0f172a;line-height:1.32;margin-bottom:3px}
+.pdf-q-tag-inline{display:inline-block;font-size:12px;font-weight:700;padding:1px 6px;border-radius:4px;background:#e2e8f0;color:#1e293b;margin-inline-start:6px;vertical-align:middle}
+.pdf-q-ar{direction:rtl;text-align:right;unicode-bidi:isolate;font-size:16px;color:#334155;line-height:1.38;margin-bottom:4px}
+.pdf-opts{display:flex;flex-direction:column;gap:3px}
+.pdf-opts.pdf-opts-tf{display:grid;grid-template-columns:1fr 1fr;gap:4px}
+.pdf-opt{display:flex;flex-direction:row;direction:ltr;align-items:baseline;justify-content:space-between;gap:8px;padding:4px 8px;border:1px solid #e2e8f0;border-radius:5px;background:#f8fafc;line-height:1.32}
+.pdf-opt.correct{background:#ecfdf5;border-color:#10b981;color:#065f46;font-weight:700}
+.pdf-opt-en{direction:ltr;text-align:left;unicode-bidi:isolate;font-size:20px;flex:1}
+.pdf-opt-ar{direction:rtl;text-align:right;unicode-bidi:isolate;font-size:16px;flex:1;color:#475569}
+.pdf-opt.correct .pdf-opt-ar{color:#065f46}
+.pdf-explain{margin-top:5px;padding:5px 8px;background:#fffbeb;border:1px solid #fde68a;border-radius:5px;font-size:16px;color:#78350f;direction:rtl;text-align:right;line-height:1.38}
+.pdf-page-footer{margin-top:8px;padding-top:5px;border-top:1px solid #e2e8f0;display:flex;justify-content:space-between;font-size:13px;color:#64748b}
+.pdf-key-title{font-size:18px;font-weight:800;color:#1e293b;margin:4px 0 8px;border-bottom:1.5px solid #375470;padding-bottom:4px}
+.pdf-key-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;direction:ltr}
+.pdf-key-item{border:1px solid #cbd5e1;border-radius:4px;padding:5px 6px;font-size:16px;background:#f8fafc;text-align:center;font-weight:700;color:#0f172a}
+.pdf-print-page{width:1400px;background:#fff}
+
+@media print{
+  @page{size:A4 portrait;margin:5mm}
+  body{background:#fff!important;color:#1e293b!important;padding:0!important;display:block!important}
+  .app,.pdf-modal-backdrop,#speech-hint{display:none!important}
+  #print-area{display:block!important;width:100%}
+  .pdf-page-box{width:100%;padding:0}
+  .pdf-print-page{width:1400px!important;zoom:0.53;break-after:page;page-break-after:always;break-inside:avoid;page-break-inside:avoid}
+  .pdf-print-page:last-child{break-after:auto;page-break-after:auto}
+}
+
+@media(max-width:480px){
+  body{padding:8px 6px}.app{max-width:100%}.top-header h1{font-size:1.5rem}.card{padding:12px 10px}
+  .action-icon{padding:4px 8px;min-width:44px}.action-icon .icon{font-size:1.2rem}
+  .q-en{font-size:.94rem}.q-ar{font-size:.85rem}.option{padding:8px 10px}.big-btn{font-size:.85rem;padding:10px}
+  .score-circle{width:100px;height:100px}.score-circle::before{width:75px;height:75px}.score-circle .pct{font-size:1.5rem}
+  .progress-ring{width:56px;height:56px}.progress-ring svg{width:56px;height:56px}
+}
+</style>
+</head>
+<body>
+<div class="app">
+<div class="top-header">
+  <h1> 
+استعِن باللَّهِ ولا تعجِزْ 
+</h1>
+  <div class="sub">Nursing Informatics</div>
+  <div class="creator"><i class="fas fa-user-nurse"></i> Created by <span class="name">MR. YASSIN THARWAT</span></div>
+</div>
+<div class="theme-toggle-wrap">
+  <div class="theme-toggle" id="themeToggle">
+    <button data-theme="dark" onclick="setTheme('dark')"><i class="fas fa-moon"></i></button>
+    <button class="active" data-theme="light" onclick="setTheme('light')"><i class="fas fa-sun"></i></button>
+  </div>
+</div>
+
+<div id="main-screen">
+  <div class="card">
+    <div class="card-title"><i class="fas fa-sliders-h"></i> الإجراءات</div>
+    <div class="action-icons">
+      <div class="action-icon active" data-target="modeOptions" onclick="toggleOptions('modeOptions')"><span class="icon">🎯</span><span class="label">المذاكرة</span></div>
+      <div class="action-icon" data-target="orderOptions" onclick="toggleOptions('orderOptions')"><span class="icon">🔀</span><span class="label">الترتيب</span></div>
+      <div class="action-icon" data-target="langOptions" onclick="toggleOptions('langOptions')"><span class="icon">🌐</span><span class="label">اللغة</span></div>
+      <div class="action-icon" data-target="timerOptions" onclick="toggleOptions('timerOptions')"><span class="icon">⏱️</span><span class="label">المؤقت</span></div>
+    </div>
+    <div id="modeOptions" class="sub-options show">
+      <button class="action-btn active" data-mode="practice" onclick="selectMode('practice')">تدريب</button>
+      <button class="action-btn" data-mode="test" onclick="selectMode('test')">اختبار</button>
+    </div>
+    <div id="orderOptions" class="sub-options">
+      <button class="action-btn active" data-order="device" onclick="selectOrder('device')">بالترتيب</button>
+      <button class="action-btn" data-order="random" onclick="selectOrder('random')">عشوائي</button>
+    </div>
+    <div id="langOptions" class="sub-options">
+      <button class="action-btn active" data-translate="yes" onclick="selectTranslate('yes')">ترجمة</button>
+      <button class="action-btn" data-translate="no" onclick="selectTranslate('no')">EN</button>
+    </div>
+    <div id="timerOptions" class="sub-options">
+      <button class="action-btn active" data-timer="0" onclick="selectTimer(0)">تثبيت</button>
+      <button class="action-btn" data-timer="5" onclick="selectTimer(5)">5s</button>
+      <button class="action-btn" data-timer="10" onclick="selectTimer(10)">10s</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">
+      <span><i class="fas fa-layer-group"></i> المحاضرات المختارة</span>
+      <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
+        <button class="select-all-btn" id="expandAllBtn" type="button" onclick="toggleExpandAll()">فتح الكل</button>
+        <button class="pdf-all-btn" id="pdfSelectedBtn" type="button" onclick="openPdfModalForSelected()"><i class="fas fa-file-pdf"></i> PDF المحدد</button>
+        <button class="select-all-btn" id="selectAllBtn" type="button" onclick="toggleAllSections()">إلغاء الكل</button>
+      </div>
+    </div>
+    <div id="section-list" class="section-list"></div>
+    <div id="section-explanation">
+      <div class="explain-header">
+        <h3 id="explain-title"></h3>
+        <div class="explain-controls">
+          <button class="lang-btn active" data-lang="ar" onclick="setExplainLang('ar')">🇪🇬 عربي</button>
+          <button class="lang-btn" data-lang="en" onclick="setExplainLang('en')">🇬🇧 English</button>
+          <button class="close-explain" onclick="closeExplanation()"><i class="fas fa-times"></i></button>
+        </div>
+      </div>
+      <div id="explain-text" class="ar"></div>
+    </div>
+  </div>
+
+  <button class="big-btn" onclick="startQuiz()"><i class="fas fa-play"></i> ابدأ المذاكرة</button>
+
+  <div class="card" id="progressCard">
+    <div class="card-title"><i class="fas fa-chart-line"></i> تقدمك</div>
+    <div class="progress-stats">
+      <div class="progress-ring">
+        <svg viewBox="0 0 70 70"><circle class="bg" cx="35" cy="35" r="28"/><circle class="fg" id="progressCircle" cx="35" cy="35" r="28" stroke-dashoffset="176"/></svg>
+        <div class="center-text" id="progressPercent">0<small>%</small></div>
+      </div>
+      <div class="stats-row" style="flex:1;margin:0;">
+        <div class="stat"><div class="num" id="statAttempted">0</div><div class="lbl">تم حله</div></div>
+        <div class="stat"><div class="num" id="statCorrect">0</div><div class="lbl">صح</div></div>
+        <div class="stat"><div class="num" id="statWrong">0</div><div class="lbl">غلط</div></div>
+      </div>
+    </div>
+    <div class="weak-link" id="weakLink" onclick="startWeakSectionQuiz()"><i class="fas fa-lightbulb"></i> أضعف نقطة: <span id="weakSectionName">-</span> (<span id="weakSectionRate">0%</span>)</div>
+    <div class="action-row-bottom">
+      <button class="big-btn warn" onclick="reviewMistakes()"><i class="fas fa-undo-alt"></i> راجع أخطائي</button>
+      <button class="big-btn secondary" onclick="resetProgress()"><i class="fas fa-trash-alt"></i> تصفير</button>
+    </div>
+  </div>
+</div>
+
+<div id="screen-quiz">
+  <div class="quiz-meta">
+    <span id="quiz-position"><i class="fas fa-question-circle"></i> 1 / 10</span>
+    <span id="timer-badge" class="hidden"><i class="fas fa-hourglass-half"></i> 30</span>
+    <span id="quiz-score"><i class="fas fa-check-circle" style="color:var(--success);"></i> 0 <i class="fas fa-times-circle" style="color:var(--danger);margin-right:6px;"></i> 0</span>
+  </div>
+  <div class="progress-wrap"><div class="progress-bar" id="progress-bar"></div></div>
+
+  <div id="quiz-part-nav" class="quiz-part-nav hidden">
+    <button type="button" class="part-nav-btn" id="btn-prev-part"><i class="fas fa-chevron-right"></i> اللي قبله</button>
+    <select id="quiz-part-select" class="part-select"></select>
+    <button type="button" class="part-nav-btn" id="btn-next-part">اللي بعده <i class="fas fa-chevron-left"></i></button>
+  </div>
+
+  <div id="questions-grid-container">
+    <div class="grid-title">
+      <span><i class="fas fa-th"></i> انتقل مباشرة لأي سؤال:</span>
+      <span style="font-size:0.65rem; color:var(--muted);"><span style="color:var(--orange);">امتحانات</span> | <span style="color:var(--success);">صح</span> | <span style="color:var(--danger);">غلط</span></span>
+    </div>
+    <div class="q-grid-scroll" id="q-grid-buttons"></div>
+  </div>
+
+  <div class="card" id="quiz-card">
+    <div class="q-header">
+      <div class="q-tag" id="q-section-tag"><i class="fas fa-tag"></i> المحاضرة</div>
+      <div style="display:flex;gap:6px;align-items:center;">
+        <button class="grid-toggle-btn" id="btn-toggle-trans" onclick="toggleQuizTranslation()"><i class="fas fa-language"></i> ترجمة</button>
+        <button class="grid-toggle-btn" id="btn-toggle-grid" onclick="toggleQuestionsGrid()"><i class="fas fa-th-large"></i> شبكة الأسئلة</button>
+      </div>
+    </div>
+    <div class="q-en" id="q-en"></div>
+    <div class="q-ar" id="q-ar"></div>
+    <div class="options" id="options"></div>
+    <div id="feedback" class="feedback-box hidden"></div>
+    <div class="nav-row">
+      <button class="big-btn secondary" id="btn-quit" onclick="quitQuiz()" style="flex:0 0 60px;"><i class="fas fa-sign-out-alt"></i></button>
+      <button class="big-btn secondary" id="btn-prev" onclick="previousQuestion()" disabled><i class="fas fa-arrow-right"></i></button>
+      <button class="big-btn" id="btn-next" onclick="nextQuestion()" disabled><i class="fas fa-arrow-left"></i> التالي</button>
+    </div>
+  </div>
+</div>
+
+<div id="screen-results">
+  <div class="card" style="text-align:center;">
+    <div class="card-title" style="border:none;text-align:center;padding:0;"><i class="fas fa-trophy" style="color:var(--accent);"></i> نتيجتك</div>
+    <div class="score-circle" id="score-circle" style="--pct:0;"><div class="pct" id="result-pct">0%</div><div class="lbl">النسبة</div></div>
+    <div class="stats-row">
+      <div class="stat"><div class="num" id="res-total">0</div><div class="lbl">إجمالي</div></div>
+      <div class="stat"><div class="num" id="res-correct" style="color:var(--success);">0</div><div class="lbl">صح</div></div>
+      <div class="stat"><div class="num" id="res-wrong" style="color:var(--danger);">0</div><div class="lbl">غلط</div></div>
+    </div>
+    <button class="big-btn" onclick="goHome()"><i class="fas fa-home"></i> الرئيسية</button>
+    <button class="big-btn warn hidden" id="btn-show-mistakes" onclick="showMistakesList()"><i class="fas fa-list-ul"></i> الأخطاء</button>
+  </div>
+  <div id="mistakes-list-wrap" class="card hidden">
+    <div class="card-title"><i class="fas fa-exclamation-triangle" style="color:var(--danger);"></i> أخطائك</div>
+    <div id="mistakes-list"></div>
+  </div>
+</div>
+
+<div class="pdf-modal-backdrop" id="pdfModal" onclick="if(event.target===this)closePdfModal()">
+  <div class="pdf-modal">
+    <div class="pdf-modal-header">
+      <div class="pdf-modal-title"><i class="fas fa-file-pdf"></i> تحميل الأسئلة PDF</div>
+      <button class="pdf-modal-close" type="button" onclick="closePdfModal()"><i class="fas fa-times"></i></button>
+    </div>
+    <div class="pdf-modal-sub" id="pdfModalTargetInfo"></div>
+    <div class="pdf-opt-group">
+      <span class="pdf-opt-label">اختر نمط الملف:</span>
+      <div class="pdf-radio-list">
+        <label class="pdf-radio-item"><input type="radio" name="pdfAnswerMode" value="solved" checked /><span>بنك أسئلة محلول (بالإجابات الصح والشرح)</span></label>
+        <label class="pdf-radio-item"><input type="radio" name="pdfAnswerMode" value="exam_key" /><span>ورقة امتحان + مفتاح إجابة في نهاية الملف</span></label>
+        <label class="pdf-radio-item"><input type="radio" name="pdfAnswerMode" value="exam_only" /><span>ورقة امتحان فقط (بدون إجابات)</span></label>
+      </div>
+    </div>
+    <div class="pdf-opt-group">
+      <label class="pdf-check-row"><input type="checkbox" id="pdfIncludeArabic" checked /><span>تضمين الترجمة للأسئلة والاختيارات</span></label>
+    </div>
+    <div class="pdf-progress-wrap" id="pdfProgressWrap">
+      <div class="pdf-progress-text" id="pdfProgressText">جارٍ تجهيز ملف PDF...</div>
+      <div class="pdf-progress-track"><div class="pdf-progress-fill" id="pdfProgressFill"></div></div>
+    </div>
+    <div class="pdf-actions">
+      <button class="big-btn danger" id="btnDirectPdf" type="button" onclick="generateDirectPdf()"><i class="fas fa-download"></i> تحميل ملف PDF مباشر</button>
+      <button class="big-btn secondary" id="btnPrintPdf" type="button" onclick="printAsPdf()"><i class="fas fa-print"></i> حفظ / طباعة عبر المتصفح (نصي)</button>
+      <button class="big-btn warn hidden" id="btnCancelPdf" type="button" onclick="cancelPdfGeneration()"><i class="fas fa-stop-circle"></i> إلغاء التحميل</button>
+    </div>
+  </div>
+</div>
+<div id="print-area"></div>
+
+<div id="speech-hint" class="speech-hint"><i class="fas fa-volume-up"></i> جارٍ النطق...</div>
+<footer>Created by <span class="name">MR. YASSIN THARWAT</span></footer>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script>
+function MC(en, opts, c, explain_ar) {
+  return {
+    en: en,
+    isTF: false,
+    options: opts.map(function(t, i) { return { en: t, correct: i === c }; }),
+    explain_ar: explain_ar
+  };
+}
+function TF(en, isTrue, explain_ar) {
+  return {
+    en: en,
+    isTF: true,
+    correct: !!isTrue,
+    options: [
+      { en: "True", ar: "صح", correct: !!isTrue },
+      { en: "False", ar: "غلط", correct: !isTrue }
+    ],
+    explain_ar: explain_ar
+  };
+}
+function EX_MC(en, opts, c, explain_ar) {
+  return Object.assign(MC(en, opts, c, explain_ar), { isExam: true });
+}
+function EX_TF(en, isTrue, explain_ar) {
+  return Object.assign(TF(en, isTrue, explain_ar), { isExam: true });
+}
+
+const ORIGINAL_BANK = [
+  {
+    name: "المحاضرة 2: Ethics in Nursing Informatics",
+    nameEn: "المحاضرة الثانية - Lecture 2: Ethics in Nursing Informatics",
+    shortName: "المحاضرة 2",
+    questions: [
+      MC("Which field focuses on developing, designing and implementing systems and technology tools for working with information?",["A) Information Technology","B) Health education","C) Nursing administration","D) Patient education"],0,"تكنولوجيا المعلومات بتركز على تطوير وتصميم وتنفيذ الأنظمة والأدوات التكنولوجية للتعامل مع المعلومات، يعني التركيز على الأنظمة والتكنولوجيا نفسها."),
+      MC("Informatics is mainly concerned with:",["A) Only the manufacturing of computer hardware","B) Only the treatment of patients","C) The development, design and usability of information systems and technology tools","D) Only the storage of paper records"],2,"المعلوماتية بتهتم بتطوير وتصميم وقابلية استخدام أنظمة المعلومات والأدوات التكنولوجية، وبتهدف تمكّن تبني أو تحويل عملية معينة زي الرعاية الصحية."),
+      MC("Health informatics merges the management and analysis of patient records with:",["A) How hospitals purchase medical equipment","B) How healthcare professionals use health data to monitor, diagnose and treat patients","C) How students are evaluated in nursing schools","D) How drugs are manufactured"],1,"المعلوماتية الصحية بتدمج إدارة وتحليل سجلات المرضى مع طريقة استخدام المتخصصين للبيانات الصحية في المراقبة والتشخيص والعلاج."),
+      MC("Which organization created specific sets of principles for the field of health informatics?",["A) International Medical Informatics Association (IMIA)","B) World Health Organization (WHO)","C) International Council of Nurses (ICN)","D) American Nurses Association (ANA)"],0,"الجمعية الدولية للمعلوماتية الطبية (IMIA) هي اللي أنشأت مجموعات المبادئ الخاصة بمجال المعلوماتية الصحية."),
+      MC("\"All persons have a fundamental right to self-determination\" describes the principle of:",["A) Beneficence","B) Integrity","C) Impossibility","D) Autonomy"],3,"مبدأ الاستقلالية (Autonomy): لكل شخص حق أساسي في تقرير مصيره."),
+      MC("\"All persons have a duty to prevent harm to other persons as far as it lies within their power, without undue harm to themselves\" describes the principle of:",["A) Non-malfeasance","B) Beneficence","C) Autonomy","D) Equality and justice"],0,"مبدأ عدم الإضرار (Non-malfeasance): واجب منع الضرر عن الآخرين بقدر الاستطاعة دون ضرر لا مبرر له على النفس. وده غير الإحسان اللي هو تعزيز خير الآخرين."),
+      MC("\"All persons have a duty to advance the good of others\" describes the principle of:",["A) Non-malfeasance","B) Integrity","C) Impossibility","D) Beneficence"],3,"مبدأ الإحسان (Beneficence): واجب تعزيز خير الآخرين بما يتوافق مع قيمهم الأساسية."),
+      MC("\"All persons are equal as persons and have a right to be treated accordingly\" describes the principle of:",["A) Autonomy","B) Accountability","C) Equality and justice","D) Openness"],2,"مبدأ المساواة والعدالة: كل الناس متساوون كأشخاص ولهم الحق في المعاملة على هذا الأساس."),
+      MC("The principle stating that all rights and duties hold subject to the condition that it is possible to meet them under the circumstances is:",["A) Integrity","B) Impossibility","C) Beneficence","D) Legitimate infringement"],1,"مبدأ الاستحالة: الحقوق والواجبات مشروطة بإمكانية الوفاء بيها في ظل الظروف القائمة."),
+      MC("Whoever has an obligation has a duty to fulfill it to the best of their ability. This is the principle of:",["A) Integrity","B) Impossibility","C) Accountability","D) Autonomy"],0,"مبدأ النزاهة (Integrity): اللي عليه التزام لازم يوفي بيه بأفضل ما عنده من قدرة."),
+      MC("Which body outlines why a code of ethics is critical in any organization, with the same ideas applying to an entire field or industry?",["A) The World Health Organization","B) The International Council of Nurses","C) The Ethics and Compliance Initiative","D) The Food and Drug Administration"],2,"مبادرة الأخلاقيات والامتثال (Ethics and Compliance Initiative) هي اللي بتوضح ليه مدونة الأخلاقيات مهمة في أي منظمة، ونفس الأفكار بتنطبق على مجال كامل. أما IMIA فهي اللي عملت مبادئ المعلوماتية الصحية."),
+      MC("The right of persons to control the collection, storage, access, use and disposition of data about themselves is the principle of:",["A) Openness","B) Security","C) Access","D) Information-privacy and disposition"],3,"مبدأ خصوصية المعلومات والتصرف فيها: لكل شخص حق في الخصوصية وبالتالي التحكم في جمع وتخزين واستخدام والتصرف في بياناته."),
+      MC("Which principle requires that the collection and use of personal data be disclosed to the data subjects in an appropriate and timely fashion?",["A) Security","B) Openness","C) Access","D) Accountability"],1,"مبدأ الانفتاح (Openness): لازم الإفصاح عن جمع واستخدام البيانات الشخصية للأشخاص المعنيين في الوقت المناسب."),
+      MC("Protecting legitimately collected data against loss, unauthorized destruction, access, modification or communication is the principle of:",["A) Security","B) Openness","C) Access","D) Least intrusive alternative"],0,"مبدأ الأمان (Security): حماية البيانات اللي اتجمعت بشكل مشروع بكل التدابير المناسبة ضد الفقدان والتدمير والوصول غير المصرح بيه."),
+      MC("The subjects of electronic health records have the right to see them and to correct their accuracy and completeness. This is the principle of:",["A) Openness","B) Security","C) Access","D) Integrity"],2,"مبدأ الوصول (Access): أصحاب السجلات الصحية الإلكترونية لهم حق الوصول لها وتصحيحها من حيث الدقة والاكتمال."),
+      MC("Which principle states that the right to privacy is conditioned only by the legitimate, appropriate and relevant data-needs of a free, responsible and democratic society?",["A) Least intrusive alternative","B) Accountability","C) Information-privacy and disposition","D) Legitimate infringement"],3,"مبدأ الانتهاك المشروع (Legitimate infringement): حق الخصوصية مقيد فقط باحتياجات المجتمع الحر والديمقراطي المشروعة والمناسبة وبحقوق الآخرين المتنافسة."),
+      MC("Any infringement of privacy may only occur in a fashion with minimum interference with the rights of the affected parties. This is the principle of:",["A) Legitimate infringement","B) Least intrusive alternative","C) Openness","D) Impossibility"],1,"مبدأ البديل الأقل تدخلاً: أي انتهاك للخصوصية لازم يكون بأقل صورة تدخل ممكنة في حقوق الأطراف المتأثرة."),
+      MC("Which principle requires that any infringement of privacy rights be justified to the affected persons in good time and in an appropriate fashion?",["A) Openness","B) Least intrusive alternative","C) Beneficence","D) Accountability"],3,"مبدأ المساءلة (Accountability): أي انتهاك لحقوق الخصوصية لازم يتبرر للأشخاص المعنيين في وقت مناسب وبطريقة مناسبة."),
+      MC("In the key principles of nursing informatics, \"data management\" involves:",["A) Replacing nurses with computers","B) Systematic organization, storage and retrieval of health information","C) Eliminating all patient records","D) Sharing patient data without restrictions"],1,"إدارة البيانات تعني التنظيم المنهجي والتخزين والاسترجاع للمعلومات الصحية."),
+      MC("Promoting seamless collaboration between different healthcare providers is the key principle of:",["A) Data management","B) Improved patient outcomes","C) Interdisciplinary communication","D) Autonomy"],2,"التواصل متعدد التخصصات بيعزز التعاون السلس بين مختلف مقدمي الرعاية الصحية."),
+      TF("The International Medical Informatics Association (IMIA) has created sets of principles for the field of health informatics.",1,"صح — IMIA هي اللي أنشأت مجموعات المبادئ الخاصة بالمجال."),
+      TF("According to the principle of openness, the collection of personal data should be kept secret from the data subjects.",0,"غلط — مبدأ الانفتاح بيقول لازم الإفصاح عن جمع واستخدام البيانات الشخصية للأشخاص المعنيين في الوقت المناسب."),
+      TF("The principle of beneficence states that all persons have a duty to advance the good of others.",1,"صح — الإحسان هو واجب تعزيز خير الآخرين."),
+      TF("The principle of security says that legitimately collected data may be freely shared once collected.",0,"غلط — مبدأ الأمان بيقول لازم حماية البيانات بكل التدابير المناسبة ضد الفقدان والوصول غير المصرح بيه والتعديل."),
+      TF("Health informatics deals only with technology and has nothing to do with how clinicians use health data.",0,"غلط — المعلوماتية الصحية بتدمج إدارة وتحليل السجلات مع طريقة استخدام الأطباء والمتخصصين للبيانات في المراقبة والتشخيص والعلاج."),
+      TF("Data management in nursing informatics involves the systematic organization, storage and retrieval of health information.",1,"صح — ده تعريف إدارة البيانات من المبادئ الأساسية لمعلوماتية التمريض."),
+      TF("The principle of impossibility says that rights and duties hold regardless of whether it is possible to meet them.",0,"غلط — مبدأ الاستحالة بيقول الحقوق والواجبات مشروطة بإمكانية الوفاء بيها في ظل الظروف القائمة."),
+      TF("Subjects of electronic health records have the right to correct their records for accuracy and completeness.",1,"صح — ده مبدأ الوصول (Access)."),
+      TF("Informatics aims to enable the adoption, application or transformation of a process such as healthcare.",1,"صح — المعلوماتية بتهدف تمكّن تبني أو تطبيق أو تحويل عملية معينة زي الرعاية الصحية."),
+      TF("The least intrusive alternative principle requires infringement of privacy to occur with a minimum of interference with the rights of affected parties.",1,"صح — أي انتهاك للخصوصية لازم يكون بأقل تدخل ممكن."),
+      TF("The principle of autonomy states that all persons have a duty to prevent harm to others.",0,"غلط — ده مبدأ عدم الإضرار (Non-malfeasance)؛ الاستقلالية معناها حق تقرير المصير."),
+      TF("The principle of accountability says that infringements of privacy do not need to be justified to the affected persons.",0,"غلط — المساءلة معناها إن أي انتهاك لازم يتبرر للأشخاص المعنيين في وقت مناسب وبطريقة مناسبة."),
+      EX_MC("The right to control over data about the persons must be justified to the latter in good time and in an appropriate fashion. It means a principle of:",["a. Accountability","b. Legitimate Infringement","c. Access","d. Openness"],0,"المساءلة (Accountability): تبرير أي مساس بحق التحكم بالبيانات في الوقت المناسب وبالطريقة الملائمة."),
+      EX_MC("A principle of ....... refers to the collection, storage, access, use, communication, manipulation, linkage and disposition of personal data must be disclosed in an appropriate and timely fashion.",["a. Accountability","b. Legitimate Infringement","c. Access","d. Openness"],3,"الانفتاح (Openness): الإفصاح عن جمع البيانات واستخدامها والتصرف فيها في الوقت المناسب."),
+      EX_MC("It legitimately collected about persons or groups of persons should be protected by all reasonable and appropriate measures against loss degradation, unauthorized destruction, access, use, manipulation. It means a principle of:",["a. Accountability","b. Legitimate Infringement","c. Access","d. Security DATA"],3,"أمان البيانات (Security Data): حماية البيانات المجمعة بشكل مشروع ضد الفقد أو التدمير أو الوصول غير المصرح به."),
+      EX_MC("The subjects of electronic health records have the right of access to those records and the right to correct them with respect to its accurateness, completeness and relevance.",["a. Accountability","b. Legitimate Infringement","c. Access","d. Openness"],2,"مبدأ الوصول (Access): يحق لأصحاب السجلات الصحية الإلكترونية الاطلاع عليها وتصحيحها."),
+      EX_MC("The fundamental right of privacy and of control over the collection, storage, access, use, manipulation, linkage, communication and disposition of personal data:",["a. Accountability","b. Legitimate Infringement","c. Access","d. Openness"],1,"مبدأ الانتهاك المشروع (Legitimate Infringement): يرتبط حق الخصوصية والتحكم بالبيانات بشرط الاحتياجات المشروعة للمجتمع وحقوق الآخرين."),
+      EX_TF("The health informatics includes technology and software systems that merge management and analysis of patient records.",1,"صواب؛ المعلوماتية الصحية تشمل التقنيات والبرمجيات التي تدمج إدارة وتحليل سجلات المرضى."),
+      EX_TF("HI field concentrate to how healthcare professionals and clinicians use health data to monitor, diagnose, and treat patients.",1,"صواب؛ تركز المعلوماتية الصحية على كيفية استخدام الممارسين للبيانات الصحية للمراقبة والتشخيص والعلاج."),
+      EX_TF("Healthcare professionals and clinicians use health data to monitor, diagnose, and treat patients.",1,"صواب."),
+      EX_MC("All persons have a fundamental right to self-determination. Which principle belongs this sentence?",["a. Autonomy","b. Equality and Justice","c. Beneficence","d. Integrity"],0,"الاستقلالية (Autonomy): الحق الأساسي في تقرير المصير."),
+      EX_TF("All persons aren't equal as persons and have a right to be treated accordingly.",0,"خطأ؛ جميع الأشخاص متساوون ولهم الحق في المعاملة على هذا الأساس."),
+      EX_MC("All persons are equal as persons and have a right to be treated accordingly. This principle is:",["a. Autonomy","b. Equality and Justice","c. Beneficence","d. Non-Malfeasance"],1,"المساواة والعدالة (Equality and Justice)."),
+      EX_TF("All persons have a duty to advance the good of others.",1,"صواب؛ مبدأ الإحسان (Beneficence)."),
+      EX_MC("All persons have a duty to advance the good of others. This principle is considered.......",["a. Non-Malfeasance","b. Integrity","c. Beneficence","d. Impossibility"],2,"الإحسان (Beneficence)."),
+      EX_MC("All persons have a duty to prevent harm to other persons. This principle is......",["a. Beneficence","b. Non-Malfeasance","c. Autonomy","d. Integrity"],1,"عدم الإضرار (Non-Malfeasance)."),
+      EX_MC("All rights and duties hold subject to the condition that it is possible to meet them under the circumstances that obtain. This principle is....",["a. Integrity","b. Autonomy","c. Impossibility","d. Justice"],2,"مبدأ الاستحالة (Impossibility)."),
+      EX_MC("Whoever has an obligation has a duty to fulfill that obligation to the best of their ability. This principle is.......",["a. Integrity","b. Impossibility","c. Beneficence","d. Openness"],0,"النزاهة (Integrity)."),
+      EX_MC("Linkage and disposition of personal data must be disclosed in an appropriate and timely fashion to the subject.",["a. Access","b. Security","c. Openness","d. Accountability"],2,"الانفتاح (Openness)."),
+      EX_TF("The subjects of electronic health records have the right to correct them with respect to its accurateness, completeness and relevance.",1,"صواب."),
+      EX_TF("Data about persons should be protected by all reasonable and appropriate measures against loss degradation, unauthorized destruction.",1,"صواب."),
+      EX_TF("The nurse is obligated to protect the patient's private information or patient's EHR.",1,"صواب؛ وفق مبادئ الخصوصية والأمان."),
+      EX_TF("All persons have a duty to prevent harm to other persons.",1,"صواب."),
+      EX_TF("Nursing informatics decrease quality of patient outcomes.",0,"خطأ؛ الاستخدام الفعال للمعلوماتية يؤدي إلى تحسين نتائج المرضى (Improved patient outcomes)."),
+      EX_TF("Ethics and confidentiality are no longer an issue when using nursing informatics.",0,"خطأ؛ تظل الأخلاقيات والخصوصية والأمان من القضايا الجوهرية في المعلوماتية الصحية.")
+    ]
+  },
+  {
+    name: "المحاضرة 3: Components, Applications & Security",
+    nameEn: "المحاضرة الثالثة - Lecture 3: Components, Applications & Security",
+    shortName: "المحاضرة 3",
+    questions: [
+      MC("Nursing informatics integrates nursing science with information management and analytical sciences to manage:",["A) Only patient billing and payroll","B) Only drug inventory","C) Data, information, knowledge and wisdom in nursing practice","D) Only nursing staff schedules"],2,"معلوماتية التمريض بتدمج علم التمريض مع إدارة المعلومات والعلوم التحليلية عشان تدير البيانات والمعلومات والمعرفة والحكمة في الممارسة التمريضية."),
+      MC("The overall goal of nursing informatics is to:",["A) Replace nurses with automated systems","B) Improve the health of people and communities while reducing costs","C) Increase the number of hospital admissions","D) Eliminate the need for patient records"],1,"الهدف تحسين صحة الناس والمجتمعات مع تقليل التكاليف."),
+      MC("The three components that form nursing informatics are:",["A) Nursing science, computer science and information science","B) Nursing science, pharmacology and statistics","C) Computer science, management and law","D) Information science, medicine and engineering"],0,"المكونات التلاتة: علم التمريض، علوم الحاسب، وعلم المعلومات، وتكامل التلاتة بيكوّن معلوماتية التمريض."),
+      MC("Which component forms the scientific basis for professional nursing practice?",["A) Computer science","B) Information science","C) Data analytics","D) Nursing science"],3,"علم التمريض فرع من العلم بيتناول مبادئ وتطبيقات التمريض والخدمات المرتبطة، وهو الأساس العلمي للممارسة المهنية."),
+      MC("Which component is an academic field concerned with the analysis, collection, classification, storage, retrieval, dissemination and protection of information?",["A) Information science","B) Nursing science","C) Computer science","D) Health education"],0,"علم المعلومات (Information science) أو information studies مجال أكاديمي بيهتم بتحليل وجمع وتصنيف وتخزين واسترجاع ونشر وحماية المعلومات."),
+      MC("Computer science is defined as the study of:",["A) Nursing principles and related services","B) Patient rights and consent","C) Community health problems","D) Computation, automation and information"],3,"علوم الحاسب هي دراسة الحوسبة والأتمتة والمعلومات."),
+      MC("Collecting, storing and retrieving nursing data while ensuring accuracy and accessibility is the application called:",["A) Data analytics","B) Data management","C) Clinical workflow optimization","D) Standards and interoperability"],1,"إدارة البيانات: جمع وتخزين واسترجاع بيانات التمريض مع ضمان الدقة وسهولة الوصول واستخدامها لتحسين الرعاية."),
+      MC("Utilizing Electronic Health Records (EHR) and Clinical Decision Support Systems (CDSS) is part of:",["A) Patient care technologies","B) Education and training","C) Research and evidence-based practice","D) Health information systems"],3,"نظم المعلومات الصحية بتستخدم الـ EHR وCDSS لدعم الممارسة التمريضية وتحسين نتايج المرضى."),
+      MC("Telehealth, mobile health applications and wearable health devices are examples of:",["A) Data analytics","B) Ethical and legal considerations","C) Health information technology (HIT)","D) Clinical workflow optimization"],2,"الـ HIT بتشمل تنفيذ وإدارة حلول التكنولوجيا زي الـ telehealth وتطبيقات الموبايل والأجهزة القابلة للارتداء، وأمثلتها EHR وBarcode Medication Administration وRemote Patient Monitoring."),
+      MC("Applying statistical and computational techniques to analyze healthcare data to improve outcomes and operational efficiency is called:",["A) Data analytics","B) Data management","C) Standards and interoperability","D) Patient care technologies"],0,"تحليلات البيانات: تطبيق تقنيات إحصائية وحسابية لتحليل بيانات الرعاية الصحية لتحسين النتايج والكفاءة والممارسة المبنية على الدليل."),
+      MC("Promoting interoperability between different healthcare systems is the focus of:",["A) Data analytics","B) Education and training","C) Standards and interoperability","D) Patient care technologies"],2,"المعايير والتشغيل البيني: الالتزام بالمعايير الصحية وتشجيع إن أنظمة الرعاية المختلفة تتبادل البيانات وتتواصل."),
+      MC("Assessing and redesigning clinical workflows to enhance efficiency and effectiveness is called:",["A) Data management","B) Clinical workflow optimization","C) Research and evidence-based practice","D) Health information systems"],1,"تحسين سير العمل الإكلينيكي: تقييم وإعادة تصميم العمليات باستخدام أدوات المعلوماتية لرفع الكفاءة والفعالية."),
+      MC("Educating nursing staff on using informatics tools and providing ongoing training to ensure proficiency is the application called:",["A) Clinical workflow optimization","B) Data analytics","C) Education and training","D) Patient care technologies"],2,"التعليم والتدريب: تدريب طاقم التمريض على أدوات المعلوماتية وتدريب مستمر لضمان الكفاءة والالتزام بأفضل الممارسات."),
+      MC("Electronic monitoring systems, smart pumps and smart beds are examples of:",["A) Patient care technologies","B) Health information systems","C) Standards and interoperability","D) Data management"],0,"تقنيات رعاية المرضى: أنظمة مراقبة إلكترونية وطلمبات ذكية وأسرّة ذكية بتدعم الرعاية وتحسن السلامة."),
+      MC("Addressing issues related to data privacy and security is the focus of:",["A) Clinical workflow optimization","B) Ethical and legal considerations","C) Data analytics","D) Education and training"],1,"الاعتبارات الأخلاقية والقانونية بتتناول قضايا خصوصية وأمان البيانات واستخدام تكنولوجيا المعلومات الصحية في الممارسة."),
+      MC("Contributing new knowledge in nursing and facilitating evidence-based practice through informatics is the application called:",["A) Data management","B) Patient care technologies","C) Research and evidence-based practice","D) Health information technology"],2,"البحث والممارسة المبنية على الدليل: دعم البحث التمريضي وتسهيل الممارسة المبنية على الدليل وإضافة معرفة جديدة."),
+      MC("PHI, mentioned in the technical safeguards, stands for:",["A) Personal hospital inventory","B) Public health initiative","C) Primary healthcare index","D) Protected health information"],3,"PHI هي Protected Health Information أي المعلومات الصحية المحمية، وأول تركيز في أمن المعلومات بيكون على النظام نفسه."),
+      MC("Unique and frequently updated login information, automatic log off after inactivity and identity verification are measures to:",["A) Put audits in place","B) Control access","C) Encrypt information","D) Protect information integrity"],1,"التحكم في الوصول (Control access) بيشمل بيانات دخول فريدة ومتجددة وتسجيل خروج تلقائي بعد فترة خمول والتحقق من الهوية."),
+      MC("Putting audits in place allows healthcare providers to:",["A) Prevent data from being transmitted","B) Make data unreadable during transmission","C) Monitor or review logins and activity in the system","D) Update passwords automatically"],2,"التدقيق (Audits) معناه إن تسجيلات الدخول والنشاط في النظام تتراقب وتتراجع."),
+      MC("Protecting information integrity means that:",["A) Data can only be accessed by one user","B) Data is converted to unreadable code during transmission","C) Logins are reviewed regularly","D) Data cannot be altered without proper verification"],3,"حماية سلامة المعلومات (Integrity): ما ينفعش البيانات تتغير من غير تحقق مناسب."),
+      MC("Encrypting information ensures that:",["A) Data cannot be accessed while being transmitted between authorized users or systems","B) Users are logged off automatically","C) Every login is recorded","D) Data cannot be changed without verification"],0,"التشفير (Encryption): البيانات ما تتقراش أثناء نقلها بين المستخدمين أو الأنظمة المصرح لها."),
+      MC("Which of the following is a guideline to minimize security risk?",["A) Share your password with trusted colleagues","B) Never give out your computer password","C) Stay logged in when leaving the terminal for short periods","D) Leave printed patient information on the desk"],1,"من الإرشادات: ما تدّيش الباسورد لأي حد، وسجل خروج لما تسيب الجهاز."),
+      MC("Why must you follow the correct procedures for correcting mistakes in computer entries?",["A) Because computer entries disappear after logging off","B) Because mistakes are corrected automatically","C) Because only physicians can edit entries","D) Because computer entries are permanent"],3,"لازم تتبع إجراءات تصحيح الأخطاء لأن الإدخالات على الكمبيوتر دايمة."),
+      MC("Which of the following is a recommended practice regarding patient information?",["A) Keep track of printed information and dispose of it properly","B) Leave patient information displayed so colleagues can review it","C) Keep printed information for personal use","D) Discuss confidential policies only with patients"],0,"ما تسيبش معلومات المريض ظاهرة على الشاشة، وتتبع المطبوعات وتتخلص منها صح، وتتبع سياسات السرية في المؤسسة."),
+      TF("Ethical and legal considerations in nursing informatics address only the cost of equipment.",0,"غلط — بتتناول قضايا خصوصية وأمان البيانات واستخدام التكنولوجيا الصحية في الممارسة."),
+      TF("Information science is defined as the study of computation and automation.",0,"غلط — ده تعريف علوم الحاسب؛ علم المعلومات بيهتم بتحليل وجمع وتصنيف وتخزين وحماية المعلومات."),
+      TF("Computer entries can be erased easily, so no formal procedure is needed to correct mistakes.",0,"غلط — الإدخالات دايمة ولازم تتبع إجراءات تصحيح الأخطاء."),
+      TF("Nursing science, computer science and information science are the three components that form nursing informatics.",1,"صح — تكامل التلاتة بيكوّن معلوماتية التمريض."),
+      TF("Barcode Medication Administration is a practical example of health information technology.",1,"صح — من الأمثلة جنب EHR وRemote Patient Monitoring."),
+      TF("Clinical workflow optimization avoids any redesign of existing clinical processes.",0,"غلط — بتقيّم وتعيد تصميم سير العمل لرفع الكفاءة."),
+      TF("Automatic log off after a period of inactivity is a method of controlling access to the system.",1,"صح — ضمن إجراءات Control access."),
+      TF("Smart pumps and smart beds are examples of patient care technologies.",1,"صح — مع أنظمة المراقبة الإلكترونية."),
+      TF("The goal of nursing informatics is to improve the health of people and communities while reducing costs.",1,"صح — ده الهدف العام."),
+      TF("Encryption is the safeguard used to monitor and review logins in the system.",0,"غلط — ده التدقيق (Audits)؛ التشفير بيمنع الوصول للبيانات أثناء النقل."),
+      TF("Sharing your computer password with a trusted colleague is acceptable.",0,"غلط — القاعدة إنك ما تدّيش الباسورد لأي حد."),
+      TF("Interoperability means that each healthcare system should use its own unique standards without exchanging data.",0,"غلط — التشغيل البيني معناه تبادل البيانات والتواصل بين أنظمة الرعاية المختلفة باستخدام معايير."),
+      TF("Data analytics supports evidence-based practice and improves operational efficiency.",1,"صح — بتستخدم تقنيات إحصائية وحسابية لتحليل بيانات الرعاية."),
+      TF("Patient information should not be left displayed on a computer screen.",1,"صح — من إرشادات تقليل المخاطر."),
+      EX_TF("Only doctors could access to EHR.",0,"خطأ؛ تُستخدم السجلات الصحية الإلكترونية لدعم ممارسة التمريض أيضاً وليس الأطباء فقط."),
+      EX_TF("Lack of system interoperability considered as safely functioning for IT health system.",0,"خطأ؛ تعزيز التوافقية (Interoperability) والمعايير أساسي لتبادل البيانات والتواصل بين الأنظمة."),
+      EX_MC("Specialty that integrates nursing science, computer science, and information science in identifying, collecting, processing and managing data and information to support nursing practice called?",["a. Nursing informatics","b. Nursing technology","c. Development","d. Data management"],0,"معلوماتية التمريض (Nursing informatics)."),
+      EX_MC("Refers to the means to control access and protect information from accidental or intentional disclosure to unauthorized persons and from alteration, destruction, or loss called?",["a. Safekeeping","b. Confidence","c. Security","d. Sanctuary"],2,"الأمان (Security): حماية المعلومات ومنع الوصول غير المصرح به أو التعديل أو الفقدان."),
+      EX_TF("Computer uses to support EBP and research.",1,"صواب؛ يُستخدم الحاسوب والمعلوماتية في دعم البحث التمريضي والممارسة القائمة على الأدلة (EBP)."),
+      EX_TF("Nursing informatics integrates nursing science in the study/application of technology.",1,"صواب."),
+      EX_MC("...............is the application of computer technology to all fields of nursing—nursing service, nurse education, and nursing research:",["a. Nursing competence","b. simulation","c. Electronic Health record","d. Nursing Informatics"],3,"معلوماتية التمريض (Nursing Informatics)."),
+      EX_TF("Information science is the science and practice dealing with the effective collection, storage, retrieval, and use of information.",1,"صواب؛ هذا هو تعريف علوم المعلومات (Information Science)."),
+      EX_TF("Nursing Informatics is a combination of computer science and information science only.",0,"خطأ؛ تجمع علم التمريض مع علوم الحاسب وعلوم المعلومات."),
+      EX_MC("Nursing informatics is defined as the specialty that integrates nursing science with:",["a. Biological and physical sciences.","b. Social and behavioral sciences.","c. Multiple information and analytical sciences.","d. Pure mathematical sciences."],2,"تدمج معلوماتية التمريض علم التمريض مع علوم المعلومات والعلوم التحليلية المتعددة (Multiple information and analytical sciences)."),
+      EX_MC("Which science deals with the effective collection, storage, retrieval, and use of recordable information?",["a. Nursing Science.","b. Cognitive Science.","c. Information Science.","d. Computer Science."],2,"علم المعلومات (Information Science) هو العلم المعني بجمع المعلومات وتخزينها واسترجاعها واستخدامها بفعالية."),
+      EX_TF("Security, privacy and confidentiality, in telehealth consultation, are the concerned Ethical Issues.",1,"صواب؛ معالجة قضايا خصوصية البيانات وأمنها عند استخدام الصحة عن بُعد والتمريض عن بُعد.")
+    ]
+  },
+  {
+    name: "المحاضرة 4: Informatics in Nursing Education",
+    nameEn: "المحاضرة الرابعة - Lecture 4: Informatics in Nursing Education",
+    shortName: "المحاضرة 4",
+    questions: [
+      MC("Traditional face-to-face lecture yields what information retention rate over a 24-hour period?",["A) 30%","B) 50%","C) 5%","D) 75%"],2,"المحاضرة التقليدية بتدي معدل استبقاء 5% بس خلال 24 ساعة."),
+      MC("Which teaching method has the HIGHEST information retention rate?",["A) Peer teaching (90%)","B) Practice activities (75%)","C) Discussion groups (50%)","D) Demonstration (30%)"],0,"الترتيب: محاضرة 5%، توضيح عملي 30%، مجموعات نقاش 50%، أنشطة تطبيقية 75%، وتدريس الأقران 90%."),
+      MC("A simulation scenario is:",["A) A device that provides the simulation environment","B) The rules the learner follows while playing a game","C) A situation or case developed in a simulation setting to mimic an actual practice situation","D) A collection of work stored electronically"],2,"سيناريو المحاكاة هو موقف أو حالة بتتصمم في بيئة المحاكاة عشان تحاكي موقف ممارسة حقيقي. الـ simulator هو الجهاز نفسه."),
+      MC("Which method allows students to try on real-life scenarios by filling prescribed or ad-libbed roles such as doctor, nurse or patient?",["A) Role playing","B) Tutorials","C) E-portfolios","D) Webinars"],0,"لعب الأدوار بيخلي الطلبة يجرّبوا سيناريوهات واقعية بأدوار زي دكتور وممرض ومريض."),
+      MC("An interactive form of learning that applies real-life scenarios to problems or challenges instead of a contextual vacuum is:",["A) Distance education","B) Portfolio learning","C) Virtual reality","D) Problem-based learning"],3,"التعلم القائم على المشكلات (PBL) بيطلّع التكليفات من الفراغ ويطبقها على سيناريوهات واقعية."),
+      MC("The three delivery modalities in nursing education are:",["A) Face-to-face, written and oral","B) Face-to-face, online and hybrid/blended","C) Online, offline and printed","D) Hybrid, clinical and theoretical"],1,"طرق التقديم: وجهاً لوجه، عبر الإنترنت، والمختلط أو المدمج."),
+      MC("Which of the following is a benefit of online learning mentioned in the lecture?",["A) It allows educators to translate theory into practice through a virtual classroom promoting collaboration and discussion","B) It removes the need for any interaction among students","C) It works only on campuses without wireless access","D) It depends entirely on physical classrooms"],0,"التعلم الأونلاين بيساعد المعلمين يحولوا النظرية لممارسة، وبيخلق فصل افتراضي بيشجع التعاون والمشاركة والنقاش."),
+      MC("Learning that occurs elsewhere than in the traditional classroom, requiring special course design, planning and communication, is called:",["A) Face-to-face delivery","B) Distance education","C) Full-scale simulation","D) Peer teaching"],1,"التعليم عن بعد (Distance education) هو التعلم اللي بيحصل بعيد عن الفصل التقليدي وبيحتاج تصميم وتخطيط وتواصل خاص."),
+      MC("Hybrid or blended learning is a delivery mode in which:",["A) Traditional classroom time is enhanced or broken up with online components","B) All teaching is done only online","C) All teaching is done only in a classroom","D) Students learn only through simulators"],0,"التعلم المختلط: وقت الفصل التقليدي بيتدعم أو بيتقسم بمكونات أونلاين."),
+      MC("Which tool mimics lectures by guiding users through a series of objectives or tasks at their own pace?",["A) Portfolio","B) Tutorial","C) Simulator","D) Game"],1,"الـ Tutorial بيحاكي المحاضرة بإنه يمشّي المستخدم في سلسلة أهداف أو مهام وبالسرعة اللي تناسبه."),
+      MC("Case scenarios in nursing education:",["A) Replace all clinical training","B) Are used only for grading","C) Cannot be delivered through simulation software","D) Provide an opportunity to practice procedural responses and improve patient safety"],3,"سيناريوهات الحالات شكل من PBL، بتدي فرصة لممارسة الإجراءات وتحسين سلامة المريض، ومتاحة بالمحاكاة والواقع الافتراضي."),
+      MC("A portfolio allows a student to document sometimes unquantifiable skills such as:",["A) Blood pressure measurement and injection","B) Creativity, communication and critical thinking","C) Exam scores only","D) Attendance records"],1,"الـ Portfolio بيوثق مهارات صعب قياسها زي الإبداع والتواصل والتفكير النقدي."),
+      MC("An e-portfolio is:",["A) A paper file kept by the teacher","B) A type of simulator","C) A collection of work (evidence) in an electronic format that showcases learning over time","D) A game with rules and mechanics"],2,"الـ e-portfolio مجموعة أعمال (أدلة) بصيغة إلكترونية بتعرض التعلم على مدار الوقت، ومنها ملفات بصيغ مختلفة وعينات كتابة ومشروعات وتقييمات."),
+      MC("Which of the following best describes a simulation in nursing education?",["A) A written exam about clinical scenarios","B) A lecture given by a clinical expert","C) A real patient encounter in a hospital","D) An imitation of real-life events that replicates a clinical scenario to practice in a mock situation"],3,"المحاكاة تقليد لأحداث حقيقية بتعيد إنتاج سيناريو إكلينيكي للتدريب في موقف تجريبي."),
+      MC("A simulator is:",["A) A student-centered discussion after the scenario","B) A set of game rules","C) A mechanical or electronic device that provides an environment in which a simulation can occur","D) A form of e-portfolio"],2,"الـ Simulator جهاز ميكانيكي أو إلكتروني بيوفر بيئة تحصل فيها المحاكاة."),
+      MC("Simulated documentation refers to:",["A) Real patient records used for research","B) Paper notes taken during a lecture","C) A summary written after debriefing","D) Any simulated electronic format or EHR used by the learner to document simulated nursing care for educational purposes"],3,"التوثيق المحاكى هو أي صيغة إلكترونية أو EHR محاكية بيستخدمها المتعلم لتوثيق رعاية تمريضية محاكية لأغراض تعليمية."),
+      MC("Game mechanics are:",["A) The cost of the game software","B) The grades given after the game","C) The rules, instructions, directions and constructs that the learner interacts with while playing the game","D) The people who observe the game"],2,"ميكانيكا اللعبة هي القواعد والتعليمات والتوجيهات والبنى اللي المتعلم بيتعامل معاها أثناء اللعب. أما اللعبة نفسها فنشاط منظم بيتعمل للمتعة."),
+      MC("In which component of simulation does the student receive the goal, educational outcomes and how they will be assessed?",["A) Enactment","B) Pre-brief","C) Debrief","D) Assessment"],1,"في الـ Pre-brief الطالب بياخد معلومات المحاكاة: الهدف والنتايج التعليمية وإزاي هيتقيّم والإطار الزمني."),
+      MC("A student-centered discussion in which participants and observers reflect on performance and make recommendations for future practice is the:",["A) Pre-brief","B) Enactment","C) Assessment","D) Debrief"],3,"الـ Debrief نقاش متمركز حول الطالب بيتأمل فيه المشاركون والمراقبون في الأداء ويقدموا توصيات للممارسة المستقبلية."),
+      MC("Which statement about assessment in simulation is correct?",["A) Detailed rubrics are recommended, and the assessment process must be shared during pre-briefing","B) Assessment criteria should be hidden until the end","C) Self-assessment is never needed","D) Rubrics should not be used"],0,"يُنصح بـ rubrics مفصلة، ولازم عملية التقييم تتشارك في الـ pre-brief، ولو النشاط مش متقيّم بدرجات لازم يتوفر تقييم ذاتي."),
+      MC("Recreating all elements of a healthcare situation using real physiology, people and interaction to immerse students is called:",["A) Computer-based simulation","B) Full-scale simulation","C) Tutorial","D) Webinar"],1,"المحاكاة كاملة النطاق بتعيد إنتاج كل عناصر الموقف الصحي لدرجة قريبة جداً من البيئة الحقيقية. أما المحاكاة بالكمبيوتر فبرنامج بيحاكي موضوع أو موقف."),
+      MC("In traditional virtual reality, the user receives:",["A) Multiple sensory inputs generated or mediated by a computer","B) Only written text","C) Only audio from a lecturer","D) A single static image"],0,"الواقع الافتراضي بيدي مدخلات حسية متعددة: بصرية (نظارات وشاشات)، سمعية، ولمسية."),
+      MC("Which of the following is an element of successful collaborative learning?",["A) Individual competition between students","B) Unequal participation in the work process","C) Mutual learning goals that prompt positive interdependence rather than individualized competition","D) Avoiding group debriefing sessions"],2,"من عناصر التعلم التعاوني: تفاعل وجهاً لوجه، أهداف مشتركة وتبعية إيجابية، مشاركة متساوية ومسؤولية شخصية، جلسات debriefing منتظمة، ومهارات العمل الجماعي."),
+      MC("What is the correct order of the four components of simulation?",["A) Enactment → Pre-brief → Assessment → Debrief","B) Pre-brief → Debrief → Enactment → Assessment","C) Assessment → Pre-brief → Enactment → Debrief","D) Pre-brief → Enactment → Debrief → Assessment"],3,"الترتيب: Pre-brief (تجهيز الطالب) ← Enactment (تنفيذ الدور) ← Debrief (نقاش وتأمل) ← Assessment (التقييم)."),
+      TF("In traditional virtual reality the user receives only a single sensory input.",0,"غلط — بيستقبل مدخلات حسية متعددة (بصرية وسمعية ولمسية)."),
+      TF("Traditional face-to-face lecture yields only a 5% information retention rate over 24 hours.",1,"صح — وده أقل معدل مقارنة بباقي الطرق."),
+      TF("Details of how students will be assessed should be revealed only after the simulation ends.",0,"غلط — لازم تتشارك في الـ pre-brief قبل المحاكاة."),
+      TF("Full-scale simulation recreates all elements of a healthcare situation to resemble the real environment as closely as possible.",1,"صح — عشان تغمر الطلبة في التجربة."),
+      TF("Online learning has not changed the student-teacher relationship in nursing education, and learning spaces remain only physical.",0,"غلط — التعلم الأونلاين غيّر علاقة الطالب بالمعلم، ومساحات التعلم مبقتش مادية ورسمية بس."),
+      TF("Successful collaborative learning depends on individualized competition between students.",0,"غلط — بتعتمد على أهداف مشتركة وتبعية إيجابية مش منافسة فردية."),
+      TF("Equal participation in the work process and personal accountability are elements of successful collaborative learning.",1,"صح — من عناصر التعلم التعاوني الناجح."),
+      TF("Regular debriefing sessions after meetings or presentations are an element of successful collaborative learning.",1,"صح — بيتشارك فيها الـ feedback وتتحلل الملاحظات."),
+      TF("Peer teaching has the lowest information retention rate among the methods mentioned.",0,"غلط — تدريس الأقران هو الأعلى (90%)، والأقل هو المحاضرة (5%)."),
+      TF("An e-portfolio may include writing samples with several drafts to show development and improvement.",1,"صح — ومعاها مشروعات وأدلة إبداع وأداء وتقييمات."),
+      TF("Distance education requires no special course design or planning.",0,"غلط — بيحتاج تصميم وتخطيط وتقنيات وتواصل خاص."),
+      TF("Debriefing is a student-centered discussion for reflecting on performance in the scenario.",1,"صح — ويطلعوا منه بتوصيات للممارسة المستقبلية."),
+      TF("Hybrid learning combines traditional classroom time with online components.",1,"صح — ده تعريف التعلم المختلط/المدمج."),
+      TF("A game is a structured activity undertaken only for grading purposes.",0,"غلط — اللعبة نشاط منظم بيتعمل للمتعة."),
+      EX_MC("Through nursing informatics, students can enjoy learning basic nursing care through:",["a. Traditional textbooks only.","b. Computer-assisted learning and software programs.","c. Manual data entry.","d. Observing without technology."],1,"من خلال أدوات التكنولوجيا وبرامج المحاكاة والدروس التعليمية في تعليم التمريض.")
+    ]
+  },
+  {
+    name: "المحاضرة 5: Nursing Informatics Trends",
+    nameEn: "المحاضرة الخامسة - Lecture 5: Nursing Informatics Trends",
+    shortName: "المحاضرة 5",
+    questions: [
+      MC("Telemedicine is defined as:",["A) The use of technology to deliver only health education","B) A seminar that takes place online","C) The use of medical information exchanged from one site to another via electronic communications to improve patients' health status","D) A web-based broadcast to a large audience"],2,"الـ Telemedicine هو استخدام معلومات طبية بتتبادل من مكان لمكان عبر اتصالات إلكترونية لتحسين الحالة الصحية للمرضى."),
+      MC("Telehealth is defined as:",["A) Only the transmission of laboratory results","B) The use of technology to deliver health care, health information or health education at a distance","C) A collection of electronic mailing lists","D) A traditional face-to-face visit"],1,"الـ Telehealth أوسع: استخدام التكنولوجيا لتقديم الرعاية أو المعلومات أو التثقيف الصحي عن بعد."),
+      MC("Transmitting digital images of wounds for assessment and treatment consults is a:",["A) Non-clinical use of telehealth","B) Administrative use of telehealth","C) Clinical use of telehealth","D) Research use of telehealth"],2,"إرسال صور رقمية لجروح للتقييم والاستشارة من الاستخدامات الإكلينيكية للـ telehealth."),
+      MC("Monitoring of vital signs and transmitting patients' clinical data for assessment or disease management is an example of:",["A) Remote patient monitoring","B) Distance education","C) Webcasting","D) Portals"],0,"المراقبة عن بعد للمريض (Remote patient monitoring) بتنقل بيانات إكلينيكية زي العلامات الحيوية للتقييم أو إدارة المرض."),
+      MC("Continuing medical and nursing education and grand rounds delivered at a distance are examples of:",["A) Clinical uses of telehealth","B) Non-clinical uses of telehealth","C) Remote patient monitoring","D) Emergency advice"],1,"من الاستخدامات غير الإكلينيكية: التعليم عن بعد (CME وgrand rounds وتثقيف المرضى)، والاستخدامات الإدارية، والبحث."),
+      MC("Meetings among telehealth networks, supervision and presentations are:",["A) Clinical uses of telehealth","B) Research uses of telehealth","C) Administrative non-clinical uses of telehealth","D) Educational uses of eBooks"],2,"الاجتماعات بين شبكات الـ telehealth والإشراف والعروض من الاستخدامات الإدارية غير الإكلينيكية."),
+      MC("Telenursing refers to:",["A) Teaching nursing students through simulators","B) Using wikis to edit nursing content","C) Recording nursing lectures as podcasts","D) The use of telecommunications and information technology to provide medical services and improve the patient-nurse relationship"],3,"التمريض عن بعد (Telenursing) جزء من الـ Telemedicine، وبيستخدم الاتصالات وتكنولوجيا المعلومات لتحسين علاقة المريض بالممرض."),
+      MC("Which benefit of telenursing is especially important for people in rural areas where the nearest provider may be hours away?",["A) Avoiding exposure to illness","B) Improved patient access to care","C) Better data redundancy","D) Higher printing costs"],1,"تحسين وصول المرضى للرعاية، خصوصاً الفئات الضعيفة ومن بيسكنوا في مناطق ريفية."),
+      MC("Allowing patients to consult a nurse from home without waiting weeks for an appointment or traveling long distances is the benefit of:",["A) Avoiding exposure to illness","B) Improving access to care only for urban patients","C) Better quality of simulation","D) Saving time and money"],3,"توفير الوقت والمال: المريض يستشير الممرض من البيت من غير انتظار أسابيع أو سفر أو إجازة من الشغل."),
+      MC("Telehealth services increased in 2020 mainly because they:",["A) Replaced all in-person care","B) Help patients and providers limit their exposure to COVID-19","C) Reduced the need for internet access","D) Were free for all patients"],1,"زادت الخدمات في 2020 لأنها بتساعد المرضى ومقدمي الرعاية يقللوا التعرض لكوفيد-19."),
+      MC("eBooks are best described as:",["A) Audio recordings downloaded to an MP3 player","B) Seminars held online","C) Text documents converted and published in a digital format displayed on specialized reading devices or computers","D) Websites that users can edit freely"],2,"الـ eBooks مستندات نصية محولة ومنشورة بصيغة رقمية وبتظهر على أجهزة قراءة متخصصة أو كمبيوتر."),
+      MC("Which of the following is a benefit of eBooks?",["A) They can only be used with a constant internet connection","B) Their content cannot be updated","C) They have no interactive features","D) Offline access and the ability to study anywhere and anytime"],3,"من فوايد الـ eBooks: الدراسة في أي مكان ووقت، والوصول بدون إنترنت، وميزات تفاعلية، وتوفير تكاليف الطباعة، وتحديث المحتوى، وتقييمات تفاعلية."),
+      MC("A \"few-to-many\" online event where hosts present to and interact with up to 1000 attendees is a:",["A) Webcast","B) Podcast","C) Webinar","D) Wiki"],2,"الـ Webinar حدث 'قلة لكثيرين' تفاعلي، والمضيفين بيحتفظوا بالتحكم الكامل في الجمهور."),
+      MC("A web-based \"one-to-many\" broadcast reaching tens to hundreds of thousands of attendees with little or no interactivity is a:",["A) Webinar","B) Instant message","C) Portal","D) Webcast"],3,"الـ Webcast بث عبر الويب لعدد كبير جداً مع تفاعل قليل أو معدوم، وغالباً بيتبث مباشر على فيسبوك ويوتيوب."),
+      MC("Which of the following is a benefit of telenursing related to chronic conditions?",["A) It eliminates the need for any follow-up care","B) Better management of chronic conditions and aftercare following procedures","C) It replaces nurses entirely","D) It works only for healthy patients"],1,"التمريض عن بعد بيساعد المرضى يديروا الأمراض المزمنة والرعاية بعد الإجراءات بشكل أفضل عن طريق المراقبة عن بعد وأنظمة تفاعل المريض."),
+      MC("A wiki is a website or hypertext document collection that:",["A) Allows users to edit and add content in an open-ended forum","B) Delivers audio recordings to MP3 players","C) Can only be edited by the host","D) Is used only for instant messaging"],0,"الـ Wiki بيسمح للمستخدمين بتعديل وإضافة محتوى في منتدى مفتوح، وهو من أشهر أدوات البحث."),
+      MC("Which statement describes instant messaging (IM)?",["A) It requires expensive additional hardware","B) It has a very high learning curve","C) All IM clients provide text in real time, are free, web-based and have a very low learning curve","D) It cannot provide real-time text"],2,"الـ IM بيوفر نص في الوقت الفعلي، مجاني، قائم على الويب، ومش محتاج أجهزة أو برامج إضافية، وتعلمه سهل جداً."),
+      MC("Electronic discussion groups that use email to promote collaboration among people interested in a particular field are:",["A) Electronic mailing lists","B) Portals","C) Podcasts","D) Wikis"],0,"القوائم البريدية الإلكترونية أداة قليلة التكلفة بتستخدم الإيميل لتشجيع التواصل والتعاون بين المهتمين بمجال معين."),
+      MC("Which tool allows the personalization of a specific website and organizes information from webpages into simple menus?",["A) Electronic mailing list","B) Webcast","C) Wiki","D) Portal"],3,"الـ Portal بيسمح بتخصيص موقع معين وبينظم المعلومات في قوائم بسيطة والمستخدم يختار يشوف إيه وإزاي."),
+      MC("A podcast is:",["A) An audio recording linked to the Web and downloaded to an MP3 player, smartphone or computer","B) A seminar that takes place online","C) A collection of editable web pages","D) A text document displayed on reading devices"],0,"البودكاست تسجيل صوتي مرتبط بالويب بيتحمل على MP3 أو موبايل أو كمبيوتر. والـ video pod بيضيف فيديو على الصوت."),
+      MC("Multimedia in learning generally refers to:",["A) Printed textbooks only","B) Computer-based technology that incorporates traditional forms of communication to create an interactive learning environment","C) Face-to-face lectures only","D) Audio-only recordings"],1,"الـ Multimedia تكنولوجيا قائمة على الكمبيوتر بتدمج أشكال التواصل التقليدية لخلق بيئة تعلم تفاعلية، زي الـ tutorials التفاعلية والفيديو المتدفق وبرامج حل المشكلات."),
+      MC("The ability to take information from multiple data sources and predetermine where patients are at risk of various conditions is called:",["A) Predictive and prescriptive analytics","B) Instant messaging","C) Telenursing","D) Digital books"],0,"التحليلات التنبؤية والتوجيهية بتاخد معلومات من مصادر بيانات متعددة وبتحدد مسبقاً المرضى المعرضين للخطر."),
+      MC("Which of the following is a challenge of patient portals mentioned in the lecture?",["A) Portals have never been used","B) Portals are used only for research","C) Portals are fully aligned across the continuum of care","D) Lack of interoperability between patient records and personal health information"],3,"من تحديات البوابات: غياب التشغيل البيني بين السجلات والمعلومات الصحية الشخصية، وصعوبات اللغة والوصول واستمرار الدخول عليها."),
+      MC("A podcast that provides video in addition to audio functionality is called a:",["A) Video pod","B) Audio pod","C) Webcast","D) Wiki"],0,"الـ Video pod بودكاست بيوفر فيديو بالإضافة للصوت، ممكن الأساتذة يستخدموه لشرح مفاهيم وعمل مقابلات مع خبراء وتقييم تقدم الطلبة. أما الـ Audio pod فهو البودكاست التقليدي الصوتي."),
+      TF("Telenursing is part of telemedicine.",1,"صح — وفيه نقط مشتركة مع التشخيص والاستشارات والمراقبة عن بعد."),
+      TF("Portals deliver identical, non-personalized information to every user.",0,"غلط — الـ Portal بيسمح بتخصيص موقع معين وتنظيم المعلومات في قوائم."),
+      TF("Wikis allow users to edit and add content in an open-ended forum.",1,"صح — من أكتر أدوات البحث انتشاراً."),
+      TF("Informatics in nursing is limited to data processing functions such as payroll.",0,"غلط — اتخطّى ده لدور مهم في رعاية المريض، زي تفسير ECG وإدخال الأوامر والإبلاغ بالنتايج ومنع تداخلات الأدوية."),
+      TF("Telehealth services decreased in 2020 because patients preferred in-person visits during COVID-19.",0,"غلط — زادت لأنها بتقلل التعرض لكوفيد-19."),
+      TF("Webinars are \"few-to-many\" events in which hosts interact with attendees.",1,"صح — بتتحمل لحد 1000 مشارك وتفاعلية."),
+      TF("Incarcerated patients are part of the telehealth patient population.",1,"صح — ومعاهم مرضى الأمراض المزمنة والمعزولين وحالات الطوارئ والأهالي القلقين."),
+      TF("A podcast is a text document converted to digital format and displayed on reading devices.",0,"غلط — ده وصف الـ eBook؛ البودكاست تسجيل صوتي مرتبط بالويب."),
+      TF("Submitting wound images for diagnosis is a non-clinical use of telehealth.",0,"غلط — ده استخدام إكلينيكي؛ غير الإكلينيكي زي التعليم عن بعد والإدارة والبحث."),
+      TF("Webcasts allow extensive interaction between audience members.",0,"غلط — الـ Webcast تفاعله قليل أو معدوم والجمهور غالباً مش بيتفاعل مع بعض."),
+      TF("Instant messaging requires no additional hardware or software and has a very low learning curve.",1,"صح — وهو مجاني وقائم على الويب."),
+      TF("Electronic mailing lists are a high-investment tool for information gathering.",0,"غلط — هي أداة قليلة التكلفة (low-investment)."),
+      TF("Predictive and prescriptive analytics can predetermine where patients are at risk of various conditions.",1,"صح — بتاخد بيانات من مصادر متعددة."),
+      TF("Pressure on providers to transition from episode-based to value-based and population health focus is a factor in the rise of personal health information technology.",1,"صح — مع الاعتماد المتزايد على التكنولوجيا الرقمية وتوقعات الوصول الفوري وزيادة مسؤولية المرضى."),
+      EX_MC("Which one of the following is the benefit of telehealth?",["a. Patient Safety","b. Electronic Health Record","c. Information Processing","d. Remote monitoring"],3,"المراقبة عن بعد (Remote monitoring) من فوائد الرعاية الصحية عن بعد."),
+      EX_TF("Telenursing refers to the use of information and telecommunication technology to assist with the delivery of health information and services by facilitating the transmission of images, voices, and other data over large and small distances.",1,"صواب؛ التمريض عن بُعد يستخدم الاتصالات وتكنولوجيا المعلومات لنقل البيانات والصور وتقديم الخدمات."),
+      EX_TF("Wide range of health services that are delivered by telecommunication-ready tools, such as the telephone, videophone, and computer.",1,"صواب؛ هذا يصف الرعاية الصحية عن بعد (Telehealth)."),
+      EX_TF("Clinical use of telehealth technologies is transmitting of medical images for assessment or diagnosis.",1,"صواب؛ إرسال الصور الطبية للتقييم أو التشخيص من الاستخدامات السريرية للصحة عن بعد."),
+      EX_TF("Real time telehealth does not require the presence of both parties at the same time and a communications link between them that allows a real-time interaction to take place.",0,"خطأ؛ الرعاية المتزامنة عبر الفيديو المباشر (Real-time video / live via videoconference) تتطلب وجود الطرفين في نفس الوقت."),
+      EX_TF("Video Conferencing equipment is one of the most common forms of technologies used in Real Time telehealth.",1,"صواب؛ معدات مؤتمرات الفيديو من أكثر الأدوات شيوعاً في الرعاية المتزامنة عن بعد."),
+      EX_TF("Monitor outcomes of care resulting from telehealth nursing practice.",1,"صواب؛ يتم تقييم ومتابعة نتائج الرعاية الناتجة عن ممارسة التمريض عن بعد."),
+      EX_TF("Ongoing development of new Technologies provides endless Possibilities in the future of Nursing care.",1,"صواب؛ التطور المستمر للتكنولوجيا يفتح آفاقاً وإمكانيات واسعة لمستقبل الرعاية التمريضية."),
+      EX_TF("Telehealth is considered an opportunity for applying nursing informatics.",1,"صواب؛ تُعد الرعاية الصحية عن بعد (Telehealth) فرصة ومجالاً مهماً لتطبيق معلوماتية التمريض.")
+    ]
+  },
+  {
+    name: "المحاضرة 6: Applications in Practice, EHR & Telehealth",
+    nameEn: "المحاضرة السادسة - Lecture 6: Applications in Practice, EHR & Telehealth",
+    shortName: "المحاضرة 6",
+    questions: [
+      MC("An \"application\" in informatics is defined as:",["A) Any program or group of programs designed for the end user","B) Only the physical parts of a computer","C) A rule that protects patient privacy","D) A type of nursing care plan"],0,"التطبيق (Application) هو أي برنامج أو مجموعة برامج مصممة للمستخدم النهائي (end user)."),
+      MC("Which of the following is an example of application software?",["A) Keyboards and monitors","B) Word processors and spreadsheets","C) Hospital beds","D) Blood pressure cuffs"],1,"برامج التطبيقات (end-user programs) زي برامج قواعد البيانات ومعالجات النصوص ومتصفحات الإنترنت وجداول البيانات."),
+      MC("Nursing informatics is a discipline that combines:",["A) Nursing, pharmacy and accounting","B) Medicine, law and engineering","C) Nursing, computer science and information technology","D) Nursing, psychology and sociology"],2,"معلوماتية التمريض تخصص بيجمع التمريض وعلوم الحاسب وتكنولوجيا المعلومات."),
+      MC("Which of the following is NOT one of the four main areas of nursing practice to which informatics is applied?",["A) Marketing","B) Clinical practice","C) Administration","D) Research"],0,"المجالات الأربعة: الممارسة الإكلينيكية، الإدارة، التعليم، البحث. التسويق مش منهم."),
+      MC("Clinical practice systems in nursing informatics are also called:",["A) Distance learning systems","B) Point-of-care systems / clinical information systems","C) Statistical analysis systems","D) Staff scheduling systems"],1,"نظم الممارسة الإكلينيكية بتتسمى Point-of-Care Systems أو Clinical Information Systems."),
+      MC("Monitoring devices that record vital signs directly into the client's electronic record are an example of nursing informatics in:",["A) Nursing administration","B) Nursing education","C) Clinical practice","D) Nursing research"],2,"الأجهزة اللي بتسجل العلامات الحيوية مباشرة في سجل المريض الإلكتروني مثال على الممارسة الإكلينيكية."),
+      MC("CPOE stands for:",["A) Computerized physician order entry","B) Computer-based patient outcome evaluation","C) Clinical personal order exchange","D) Centralized patient order entry"],0,"CPOE اختصار Computerized Physician Order Entry، يعني إدخال أوامر الطبيب بالكمبيوتر."),
+      MC("The Nursing Interventions Classification (NIC) terminology answers the question:",["A) What does the patient achieve?","B) Where is the patient admitted?","C) How much does the care cost?","D) What should the nurse do?"],3,"NIC بيحدد تدخلات التمريض (What nurse should do?)، أما NOC فبيحدد نتائج المريض (What the patient achieve?)."),
+      MC("The Nursing Outcomes Classification (NOC) terminology answers the question:",["A) What should the nurse do?","B) What does the patient achieve?","C) Which drug should be ordered?","D) Who is responsible for billing?"],1,"NOC بيحدد النتائج اللي المريض بيحققها، عكس NIC اللي بيحدد التدخلات."),
+      MC("The Computer-Based Patient Record (CPR) includes all of the following EXCEPT:",["A) Electronic Medical Record (EMR)","B) Electronic Health Record (EHR)","C) Personal Health Record (PHR)","D) Computerized staff scheduling"],3,"الـ CPR بتشمل EMR وEHR وPHR والبوابات الصحية. جدولة الموظفين من تطبيقات الإدارة."),
+      MC("Which of the following is an advantage of the computer-based patient record?",["A) Increased time spent in documentation","B) Decreased redundancy of data entry","C) Access from only one location at a time","D) Repeated entry of allergies and vital signs"],1,"من مميزات الـ CPR تقليل تكرار إدخال البيانات، فمثلاً الحساسية والعلامات الحيوية بتتدخل مرة واحدة بس."),
+      MC("Because documentation and transcription of physician orders take less time with CPR, nurses have:",["A) More time available for client care","B) Less access to patient data","C) More paperwork","D) Fewer decision support tools"],0,"التوثيق الإلكتروني بيقلل وقت التوثيق ونسخ أوامر الطبيب، فبيزيد وقت رعاية المريض."),
+      MC("HIE in the context of CPR stands for:",["A) Health Informatics Education","B) Hospital Internal Evaluation","C) Human Information Entry","D) Health Information Exchange"],3,"HIE هو Health Information Exchange: تبادل البيانات الإلكترونية جوه المستشفى أو بين أنظمة المعلومات الصحية لرعاية أأمن وأسرع."),
+      MC("Alerts that warn providers of discrepancies between a patient's documented allergies and medication orders are examples of:",["A) Distance learning tools","B) Staff scheduling tools","C) Decision support tools","D) Literature databases"],2,"أدوات دعم القرار والتنبيهات والتذكيرات بتنبه الإكلينيكي لأي مشاكل أو نواقص، زي تنبيه التعارض بين الحساسية وأوامر الأدوية."),
+      MC("Automated staff scheduling and cost analysis for budget purposes are applications of informatics in:",["A) Nursing administration","B) Clinical practice","C) Nursing education","D) Nursing research"],0,"الإدارة التمريضية بتشمل نظم معلومات الرعاية وجدولة الموظفين آلياً والإيميل وتحليل التكلفة وضمان الجودة."),
+      MC("MOOCs, e-learning and distance learning are applications of informatics in:",["A) Nursing administration","B) Clinical practice","C) Nursing research","D) Nursing education"],3,"MOOCs اختصار Massive Open Online Courses، وهي مع التعلم عن بعد والتعليم الإلكتروني من تطبيقات التعليم التمريضي."),
+      MC("CINAHL is best described as:",["A) A statistical software package","B) A specialized database for nursing and health professions research","C) A type of electronic health record","D) A video conferencing platform"],1,"CINAHL قاعدة بيانات متخصصة لأبحاث التمريض والمهن الصحية، وبتتستخدم في البحث الإلكتروني في المراجع مع Medline."),
+      MC("Which software is mentioned for analyzing aggregate data derived from large population groups?",["A) Zoom","B) CINAHL","C) NANDA","D) SPSS"],3,"SPSS برنامج إحصائي بيستخدم لتحليل البيانات المجمعة من مجموعات سكانية كبيرة وإيجاد الاتجاهات فيها."),
+      MC("Which of the following focuses on clinical diagnosis and treatment delivered remotely?",["A) Telehealth","B) Electronic health records","C) Telemedicine","D) Decision support"],2,"الـ Telemedicine بيركز على التشخيص والعلاج الإكلينيكي عن بعد، أما Telehealth فأشمل: المراقبة عن بعد وتثقيف المرضى والاستشارات الافتراضية."),
+      MC("Continuous monitoring and follow-up care that helps prevent hospital readmissions is a benefit of telehealth known as:",["A) Efficiency","B) Continuity of care","C) Data redundancy","D) Cost analysis"],1,"استمرارية الرعاية (Continuity of care): المتابعة المستمرة عن بعد بتدي دعم متواصل وبتمنع إعادة دخول المستشفى."),
+      MC("Electronic health records (EHRs) or electronic medical records (EMRs) are best described as:",["A) Paper charts stored in a central archive","B) Programs used only for staff scheduling","C) Digital versions of a patient's medical history","D) Databases used only for literature searching"],2,"الـ EHR/EMR هي نسخ رقمية من التاريخ المرضي للمريض، وممكن تشمل خطط العلاج ونتايج المعمل ومعلومات الأدوية والحساسية."),
+      MC("Electronically stored patient records provide quick access to clinical data for a large number of clients. This advantage of CPR facilitates:",["A) Staff scheduling","B) Manual transcription of orders","C) Paper-based billing","D) Data collection for research"],3,"من مميزات الـ CPR تسهيل جمع البيانات للبحث، لأن السجلات المخزنة إلكترونياً بتدي وصول سريع لبيانات إكلينيكية لعدد كبير من العملاء."),
+      MC("Adoption of standardized nursing language such as NANDA is an application of informatics in:",["A) Nursing administration","B) Distance learning","C) Nursing research","D) Staff scheduling"],2,"من تطبيقات البحث التمريضي تبني لغة موحدة للمصطلحات التمريضية زي NANDA، والبحث في CINAHL وMedline، وتحليل البيانات بـ SPSS."),
+      MC("Reducing unnecessary hospital visits and emergency room admissions, decreasing waiting times and letting nurses focus on high-priority cases is the telehealth benefit called:",["A) Efficiency","B) Continuity of care","C) Improved access to care","D) Data redundancy"],0,"الكفاءة (Efficiency): الرعاية الافتراضية بتقلل الزيارات غير الضرورية وزحمة الطوارئ وأوقات الانتظار."),
+      TF("EHRs help informatics nurses ensure medication is given to the right patient, at the right time and in the right dose.",1,"صح — الـ EHR حاجز أمان مهم لسلامة الأدوية."),
+      TF("Telehealth improves access to care for patients in remote areas or with limited mobility.",1,"صح — بيشيل الحواجز الجغرافية ويقلل فروق الرعاية الصحية."),
+      TF("Standardized nursing language such as NANDA is mainly used in nursing administration for staff scheduling.",0,"غلط — NANDA لغة تمريضية موحدة بتتستخدم في البحث التمريضي."),
+      TF("NIC describes what the patient achieves, while NOC describes what the nurse should do.",0,"غلط — العكس: NIC للتدخلات (ما يفعله الممرض)، وNOC للنتائج (ما يحققه المريض)."),
+      TF("Decreased documentation time with CPR leaves more time for client care.",1,"صح — لأن وقت التوثيق ونسخ أوامر الطبيب بيقل."),
+      TF("Electronic health records are digital versions of a patient's medical history and can include treatment plans, laboratory results, medications and allergies.",1,"صح — ده تعريف الـ EHR/EMR."),
+      TF("Application software includes programs such as database programs, word processors, web browsers and spreadsheets.",1,"صح — دي أمثلة على برامج التطبيقات (end-user programs)."),
+      TF("Nursing informatics can be applied only in clinical practice.",0,"غلط — بيتطبق في الممارسة الإكلينيكية والإدارة والتعليم والبحث."),
+      TF("One advantage of CPR is increased redundancy of data entry.",0,"غلط — من المميزات تقليل تكرار إدخال البيانات (Decreased redundancy)."),
+      TF("MOOCs are applications of informatics in nursing research only.",0,"غلط — MOOCs من تطبيقات التعليم التمريضي (Nursing education)."),
+      TF("Automated staff scheduling is an application of informatics in nursing administration.",1,"صح — من تطبيقات الإدارة التمريضية."),
+      TF("Clinical practice systems in nursing informatics are also called point-of-care systems.",1,"صح — أو Clinical Information Systems."),
+      TF("SPSS is a specialized database used for literature searching in nursing research.",0,"غلط — SPSS برنامج إحصائي للتحليل؛ أما البحث في المراجع فبيتم في CINAHL وMedline."),
+      TF("Telemedicine includes remote monitoring, patient education and virtual consultations, while telehealth focuses only on clinical diagnosis and treatment.",0,"غلط — ده معكوس؛ الـ Telehealth هو الأشمل (مراقبة، تثقيف، استشارات)، والـ Telemedicine بيركز على التشخيص والعلاج."),
+      EX_TF("Nursing informatics use technology and data management systems to minimize the delivery of healthcare services.",0,"خطأ؛ تستخدمها لتحسين (Optimize) تقديم خدمات الرعاية الصحية وليس تقليلها."),
+      EX_TF("Area of administration in nursing informatics include computer-generated nursing care plans and clinical pathways.",0,"خطأ؛ خطط الرعاية والمسارات السريرية تتبع مجال الممارسة السريرية (Clinical practice) وليس الإدارة."),
+      EX_TF("One function from nursing administration informatics application can conduct quality assurance and outcomes analysis.",1,"صواب؛ من وظائف تطبيقات الإدارة التمريضية ضمان الجودة وتحليل النتائج."),
+      EX_TF("Electronic health records help in streamline care by providing comprehensive and accessible patient health records that provider can share securely.",1,"صواب."),
+      EX_TF("Electronic health records can prevent care coordination by blocking communication while ensuring continuity across various healthcare settings and disciplines.",0,"خطأ؛ السجلات الصحية الإلكترونية تساعد في تبسيط الرعاية ومشاركتها بأمان بين مقدمي الرعاية."),
+      EX_MC("Are systems that assist nurses in the management of data in the direct care of patients called?",["a. Nursing informatics","b. Technology","c. Computer","d. Informatics"],0,"معلوماتية التمريض (Nursing informatics) تدعم الممرضين في إدارة البيانات والممارسة السريرية اليومية."),
+      EX_MC("Is a comprehensive database system used to store and access patients' information called?",["a. Computerized patient record","b. Clinical Patient Record","c. Report","d. Health Record"],0,"السجل المحوسب للمريض (Computerized patient record)."),
+      EX_MC("Which one of the following is the advantage of telehealth:",["a. Allows homebound to receive treatment","b. Evaluation of nurse-sensitive outcomes","c. Collaboration with other nurse researchers","d. Computerized literature searches"],0,"يتيح للمرضى الملازمين للمنزل تلقي الرعاية والعلاج (Allows homebound to receive treatment)."),
+      EX_MC("Knowledge of nursing information systems can be used with nursing practice all the following except:",["a. Patient documentation","b. Monitoring devices","c. Developing and implementing care plans","d. Diagnosis"],3,"التشخيص الطبي (Diagnosis) ليس من استخدامات أنظمة معلومات التمريض المذكورة في ممارسة التمريض."),
+      EX_MC("Technology applications in administration Information systems are used all the following except:",["a. Communication","b. Electronic learning","c. Staff scheduling systems","d. Cost and budget analysis"],1,"التعلم الإلكتروني (Electronic learning) يتبع تطبيقات التعليم التمريضي وليس الإدارة."),
+      EX_TF("Computerized Patient Record not facilitates remote access.",0,"خطأ؛ السجل المحوسب للمريض يسهل الوصول عن بعد من عدة مواقع في وقت واحد."),
+      EX_TF("Internet capabilities and electronic databases do not provide rich access to obtaining, compiling, and conducting research.",0,"خطأ؛ توفر وصولاً غنياً عبر قواعد البيانات مثل CINAHL وMedline ومصادر الويب لإجراء الأبحاث."),
+      EX_MC("Is the method by which patient data is documented on computers or electronically called?",["a. Electronic Health Record","b. Report","c. Record","d. documentation"],0,"السجل الصحي الإلكتروني (Electronic Health Record)."),
+      EX_TF("Through nursing informatics, nursing students can retrieve literature.",1,"صواب؛ عبر البحث المحوسب في قواعد البيانات مثل CINAHL وMedline ومصادر الويب وموارد الإنترنت.")
+    ]
+  }
+];
+
+const LECTURE_SUMMARIES = {
+  "المحاضرة 2: Ethics in Nursing Informatics": {
+    text_ar: "تتناول المحاضرة الثانية:\n1. مقدمة وتعريفات تكنولوجيا المعلومات والمعلوماتية الصحية ومبادئ IMIA.\n2. المبادئ الأساسية لمعلوماتية التمريض: إدارة البيانات، تحسين نتائج المرضى، التواصل متعدد التخصصات.\n3. المبادئ الأخلاقية الأساسية الستة: الاستقلالية، المساواة والعدالة، الإحسان، عدم الإضرار، الاستحالة، النزاهة.\n4. المبادئ السبعة لأخلاقيات المعلوماتية: الخصوصية والتصرف، الانفتاح، الأمان، الوصول، الانتهاك المشروع، البديل الأقل تدخلاً، المساءلة.",
+    text_en: "Lecture 2 covers:\n1. Introduction & definitions of IT, Informatics, Health Informatics & IMIA principles.\n2. Key principles of nursing informatics: Data management, Improved patient outcomes, Interdisciplinary communication.\n3. Six fundamental ethical principles: Autonomy, Equality & Justice, Beneficence, Non-maleficence, Impossibility, Integrity.\n4. Seven general principles of informatics ethics: Privacy & disposition, Openness, Security, Access, Legitimate infringement, Least intrusive alternative, Accountability."
+  },
+  "المحاضرة 3: Components, Applications & Security": {
+    text_ar: "تتناول المحاضرة الثالثة:\n1. هدف ومكونات معلوماتية التمريض الثلاثة: علم التمريض، علوم الحاسوب، علوم المعلومات.\n2. التطبيقات العشرة في الرعاية الصحية: إدارة البيانات، أنظمة المعلومات الصحية، HIT، تحليل البيانات، المعايير والتوافقية، تحسين سير العمل، التعليم والتدريب، تقنيات رعاية المرضى، الاعتبارات الأخلاقية والقانونية، البحث.\n3. التدابير التقنية الرئيسية للأمان (التحكم بالوصول، التدقيق، النزاهة، التشفير) وإرشادات تقليل المخاطر.",
+    text_en: "Lecture 3 covers:\n1. Aim & three components of nursing informatics: Nursing science, Computer science, Information science.\n2. Ten applications in healthcare: Data management, HIS, HIT, Data analytics, Standards & interoperability, Clinical workflow optimization, Education & training, Patient care technologies, Ethical/legal considerations, Research.\n3. Key technical safeguards (Access control, Audits, Integrity, Encryption) & guidelines to minimize risk."
+  },
+  "المحاضرة 4: Informatics in Nursing Education": {
+    text_ar: "تتناول المحاضرة الرابعة:\n1. أنماط التقديم: وجهاً لوجه (ونسب الاحتفاظ من المحاضرة 5% حتى تعليم الأقران 90%)، لعب الأدوار، التعلم القائم على المشكلات، التعلم عبر الإنترنت، والتعلم المختلط/المدمج.\n2. أدوات التكنولوجيا: الدروس التعليمية، سيناريوهات الحالات، ملفات الإنجاز (e-Portfolios)، المحاكاة ومكوناتها الأربعة (التمهيد، التنفيذ، الاستخلاص، التقييم)، والواقع الافتراضي.\n3. تعزيز التعلم النشط والتعاوني وعناصره الخمسة.",
+    text_en: "Lecture 4 covers:\n1. Delivery modes: Face-to-face (retention rates 5%-90%), Role playing, Problem-based learning, Online delivery, Hybrid/Blended delivery.\n2. Technology tools: Tutorials, Case scenarios, Portfolios & e-Portfolios, Simulations & their 4 components (Pre-brief, Enactment, Debrief, Assessment), Virtual Reality.\n3. Promoting active & collaborative learning and its 5 elements."
+  },
+  "المحاضرة 5: Nursing Informatics Trends": {
+    text_ar: "تتناول المحاضرة الخامسة:\n1. الصحة عن بعد (Telehealth) والطب عن بعد (Telemedicine): الاستخدامات السريرية وغير السريرية وفئات المرضى.\n2. التمريض عن بعد (Telenursing): التعريف والفوائد.\n3. أدوات وتقنيات التعليم والاتصال: الكتب الرقمية (eBooks)، الندوات (Webinars) والبث (Webcasts)، الويكي، المراسلة الفورية، الدردشة، القوائم البريدية، البوابات، البودكاست، والوسائط المتعددة.\n4. اتجاهات الرعاية الصحية المستقبلية: بوابات المرضى، السجلات الشخصية، تقدم التكنولوجيا، والتطوير المهني.",
+    text_en: "Lecture 5 covers:\n1. Telehealth & Telemedicine: definitions, clinical & non-clinical uses, patient populations.\n2. Telenursing: definition & benefits.\n3. Digital tools: eBooks, Webinars vs. Webcasts, Wikis, Instant Messaging, Chats, Mailing lists, Portals, Podcasts & Multimedia.\n4. Future healthcare trends: Portals, PHRs, Technology advances, and Professional development."
+  },
+  "المحاضرة 6: Applications in Practice, EHR & Telehealth": {
+    text_ar: "تتناول المحاضرة السادسة:\n1. تعريف التطبيقات وبرمجيات المستخدم النهائي.\n2. المعلوماتية في الممارسة الإكلينيكية (أنظمة نقطة الرعاية، CPOE، السجل الإلكتروني CPR، تصنيفات NIC وNOC) ومزايا السجل الإلكتروني وأدوات دعم القرار.\n3. تطبيقات الإدارة التمريضية والتعليم (MOOCs) والبحث التمريضي (NANDA، CINAHL، SPSS).\n4. السجلات الصحية الإلكترونية (EHRs) وسلامة الدواء، وأدوات وفوائد الصحة عن بعد والطب عن بعد.",
+    text_en: "Lecture 6 covers:\n1. Definition of applications & end-user software.\n2. Clinical practice applications (Point-of-care systems, CPOE, CPR, NIC/NOC) & advantages of CPR & decision support.\n3. Nursing administration, education (MOOCs) & research (NANDA, CINAHL, SPSS).\n4. Electronic Health Records (EHRs) & medication safety, plus Telehealth/Telemedicine tools & benefits."
+  }
+};
+
+function buildStructuredBank(originalBank) {
+  const parts = [];
+  const lectures = [];
+
+  originalBank.forEach((sec, lecIdx) => {
+    const mcq = [];
+    const tf = [];
+    const examMcq = [];
+    const examTf = [];
+
+    sec.questions.forEach(q => {
+      if (q.isExam) {
+        if (q.isTF) examTf.push(q);
+        else examMcq.push(q);
+      } else {
+        if (q.isTF) tf.push(q);
+        else mcq.push(q);
+      }
+    });
+
+    const lecPartIndices = [];
+
+    if (mcq.length > 0) {
+      const idx = parts.length;
+      lecPartIndices.push(idx);
+      parts.push({
+        name: `${sec.shortName}: اختيار من متعدد`,
+        nameEn: `${sec.shortName} — Multiple Choice (MCQ)`,
+        originalName: sec.name,
+        lectureIdx: lecIdx,
+        lectureShort: sec.shortName,
+        isExamPart: false,
+        questions: mcq.map((q, i) => Object.assign({}, q, { num: i + 1 }))
+      });
+    }
+
+    if (tf.length > 0) {
+      const idx = parts.length;
+      lecPartIndices.push(idx);
+      parts.push({
+        name: `${sec.shortName}: صواب وخطأ`,
+        nameEn: `${sec.shortName} — True / False`,
+        originalName: sec.name,
+        lectureIdx: lecIdx,
+        lectureShort: sec.shortName,
+        isExamPart: false,
+        questions: tf.map((q, i) => Object.assign({}, q, { num: i + 1 }))
+      });
+    }
+
+    const examCombined = examMcq.concat(examTf);
+    if (examCombined.length > 0) {
+      const idx = parts.length;
+      lecPartIndices.push(idx);
+      parts.push({
+        name: `${sec.shortName}: أسئلة الامتحانات`,
+        nameEn: `${sec.shortName} — Exam Questions`,
+        originalName: sec.name,
+        lectureIdx: lecIdx,
+        lectureShort: sec.shortName,
+        isExamPart: true,
+        questions: examCombined.map((q, i) => Object.assign({}, q, { num: i + 1 }))
+      });
+    }
+
+    lectures.push({
+      idx: lecIdx,
+      name: sec.name,
+      nameEn: sec.nameEn,
+      shortName: sec.shortName,
+      origName: sec.name,
+      partIndices: lecPartIndices,
+      totalQuestions: sec.questions.length
+    });
+  });
+
+  return { parts, lectures };
+}
+
+const BUILT = buildStructuredBank(ORIGINAL_BANK);
+const QUESTION_BANK = BUILT.parts;
+const LECTURES = BUILT.lectures;
+
+const LS_KEY = 'informatics_l2_l6_v2';
+const TRANS_CACHE_KEY = 'informatics_trans_cache_v1';
+let transCache = {};
+
+let state = {
+  mode: 'practice',
+  order: 'device',
+  showTranslation: true,
+  timerSeconds: 0,
+  quizQuestions: [],
+  currentIndex: 0,
+  correctCount: 0,
+  wrongCount: 0,
+  answered: false,
+  selectedOptionIdx: null,
+  sessionMistakes: [],
+  timerInterval: null,
+  timeLeft: 0,
+  questionStates: []
+};
+let maleEnglishVoice = null, currentExplainLang = 'ar', currentExplainName = '';
+
+function safeGetLS(k){try{return localStorage.getItem(k)}catch(e){return null}}
+function safeSetLS(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+function safeRemoveLS(k){try{localStorage.removeItem(k)}catch(e){}}
+
+try { transCache = JSON.parse(safeGetLS(TRANS_CACHE_KEY) || '{}') || {}; } catch(e) { transCache = {}; }
+
+function saveTransCache(){
+  try{
+    const keys = Object.keys(transCache);
+    if(keys.length > 2500) keys.slice(0, 500).forEach(k => delete transCache[k]);
+    safeSetLS(TRANS_CACHE_KEY, JSON.stringify(transCache));
+  }catch(e){}
+}
+
+async function translateEnToAr(text){
+  if(!text) return '';
+  const clean = text.replace(/_{3,}/g, '...').trim();
+  if(transCache[clean]) return transCache[clean];
+  try{
+    const res = await fetch('https://translate.googleapis.com/translate_a/single?client=gtx&sl=en&tl=ar&dt=t&q=' + encodeURIComponent(clean));
+    if(res.ok){
+      const data = await res.json();
+      if(data && Array.isArray(data[0])){
+        const out = data[0].map(x => (x && x[0]) ? x[0] : '').join('').trim();
+        if(out){ transCache[clean] = out; return out; }
+      }
+    }
+  }catch(e){}
+  try{
+    const res2 = await fetch('https://api.mymemory.translated.net/get?q=' + encodeURIComponent(clean) + '&langpair=en|ar');
+    if(res2.ok){
+      const d2 = await res2.json();
+      const out2 = d2 && d2.responseData && d2.responseData.translatedText;
+      if(out2 && out2.trim()){ transCache[clean] = out2.trim(); return out2.trim(); }
+    }
+  }catch(e){}
+  return '';
+}
+
+const AR_LETTERS = ['أ) ', 'ب) ', 'ج) ', 'د) ', 'هـ) ', 'و) '];
+async function ensureQuestionTranslated(q){
+  if(!q || q._transDone) return;
+  let changed = false;
+  const tasks = [];
+  if(!q.ar){
+    tasks.push(translateEnToAr(q.en).then(ar => { if(ar){ q.ar = ar; changed = true; } }));
+  }
+  if(q.options){
+    q.options.forEach((opt, i) => {
+      if(!opt.ar){
+        const m = opt.en.match(/^([A-F][\)\.]\s*)(.*)$/i);
+        const body = m ? m[2] : opt.en;
+        const prefix = m ? (AR_LETTERS[i] || '') : '';
+        tasks.push(translateEnToAr(body).then(ar => { if(ar){ opt.ar = prefix + ar; changed = true; } }));
+      }
+    });
+  }
+  if(tasks.length > 0){
+    await Promise.all(tasks);
+    if(changed) saveTransCache();
+  }
+  q._transDone = !!(q.ar && (!q.options || q.options.every(o => !!o.ar)));
+}
+
+function prefetchNextQuestions(fromIdx){
+  if(!state.showTranslation) return;
+  [fromIdx + 1, fromIdx + 2].forEach(i => {
+    if(i < state.quizQuestions.length) ensureQuestionTranslated(state.quizQuestions[i]);
+  });
+}
+
+function setTheme(t){
+  document.body.classList.toggle('light',t==='light');
+  document.querySelectorAll('.theme-toggle button').forEach(b=>{b.classList.toggle('active',b.dataset.theme===t)});
+  safeSetLS('informatics_theme',t);
+}
+function loadProgress(){try{const r=safeGetLS(LS_KEY);if(!r)return{attempted:{},mistakes:{}};return JSON.parse(r)}catch(e){return{attempted:{},mistakes:{}}}}
+function saveProgress(p){safeSetLS(LS_KEY,JSON.stringify(p))}
+function qid(s,n){return s+'___'+n}
+
+function isTFQuestion(q){
+  if(q.isTF===true)return true;
+  if(q.options&&q.options.length===2){
+    const o0=(q.options[0].en||'').trim().toLowerCase();
+    const o1=(q.options[1].en||'').trim().toLowerCase();
+    return (o0==='true'||o0==='صح'||o0.startsWith('true'))&&(o1==='false'||o1==='غلط'||o1==='خطأ'||o1.startsWith('false'));
+  }
+  return false;
+}
+
+function showExplanation(name){
+  currentExplainName=name;
+  const box=document.getElementById('section-explanation'),title=document.getElementById('explain-title'),textDiv=document.getElementById('explain-text');
+  const d=LECTURE_SUMMARIES[name];
+  title.textContent=name;
+  if(!d){textDiv.textContent=currentExplainLang==='ar'?'لا يوجد شرح':'No explanation.';box.classList.add('show');updateExplainTextClass();return;}
+  const txt=currentExplainLang==='ar'?d.text_ar:d.text_en;
+  textDiv.innerHTML=txt.replace(/\n/g,'<br>');updateExplainTextClass();box.classList.add('show');
+}
+function updateExplainTextClass(){const t=document.getElementById('explain-text');t.classList.remove('ar','en');t.classList.add(currentExplainLang);}
+function closeExplanation(){document.getElementById('section-explanation').classList.remove('show');}
+function setExplainLang(l){currentExplainLang=l;document.querySelectorAll('.explain-controls .lang-btn').forEach(b=>{b.classList.toggle('active',b.dataset.lang===l)});if(currentExplainName)showExplanation(currentExplainName);}
+
+function updateHomeStats(){
+  const p=loadProgress(),keys=Object.keys(p.attempted||{});let c=0,w=0;
+  keys.forEach(k=>{if(p.attempted[k]==='correct')c++;else w++});
+  const total=keys.length,pct=total?Math.round((c/total)*100):0;
+  document.getElementById('statAttempted').textContent=total;
+  document.getElementById('statCorrect').textContent=c;
+  document.getElementById('statWrong').textContent=w;
+  document.getElementById('progressPercent').innerHTML=pct+'<small>%</small>';
+  document.getElementById('progressCircle').style.strokeDashoffset=176-(pct/100)*176;
+  updateWeakSectionSuggestion(p);
+}
+
+function updateWeakSectionSuggestion(p){
+  const att=p.attempted||{};let bestIdx=-1,bestRate=0,bestName='';
+  QUESTION_BANK.forEach((sec,idx)=>{
+    let a=0,w=0;sec.questions.forEach(q=>{const k=qid(sec.name,q.num);if(att[k]!==undefined){a++;if(att[k]==='wrong')w++}});
+    if(a>=2){const rate=w/a;if(rate>bestRate){bestRate=rate;bestIdx=idx;bestName=sec.name}}
+  });
+  const link=document.getElementById('weakLink');
+  if(bestIdx>=0&&bestRate>0){
+    link.style.display='flex';document.getElementById('weakSectionName').textContent=bestName;
+    document.getElementById('weakSectionRate').textContent=Math.round(bestRate*100)+'%';link.dataset.sectionIdx=bestIdx;
+  }else link.style.display='none';
+}
+
+function syncLectureHeaderState(lecIdx) {
+  const grp = document.querySelector(`.lecture-group[data-lec-idx="${lecIdx}"]`);
+  if (!grp) return;
+  const header = grp.querySelector('.lecture-header'), icon = header.querySelector('.lec-check i');
+  const items = grp.querySelectorAll('.section-item'), act = grp.querySelectorAll('.section-item.active').length;
+  header.classList.remove('active', 'partial');
+  if (act === items.length && items.length > 0) { header.classList.add('active'); icon.className = 'fas fa-check'; }
+  else if (act > 0) { header.classList.add('partial'); icon.className = 'fas fa-minus'; }
+  else { icon.className = ''; }
+}
+
+function buildSectionList(){
+  const wrap=document.getElementById('section-list');if(!wrap)return;
+  wrap.innerHTML='';
+  LECTURES.forEach((lec, lPos) => {
+    const grp = document.createElement('div');
+    grp.className = 'lecture-group' + (lPos === 0 ? ' expanded' : '');
+    grp.dataset.lecIdx = lec.idx;
+
+    const header = document.createElement('div');
+    header.className = 'lecture-header active';
+
+    const cw = document.createElement('div'); cw.className = 'lec-check-wrap';
+    const chk = document.createElement('span'); chk.className = 'lec-check'; chk.innerHTML = '<i class="fas fa-check"></i>';
+    cw.appendChild(chk);
+    cw.onclick = (e) => {
+      e.stopPropagation();
+      const items = grp.querySelectorAll('.section-item');
+      const allAct = Array.from(items).every(el => el.classList.contains('active'));
+      items.forEach(el => el.classList.toggle('active', !allAct));
+      syncLectureHeaderState(lec.idx);
+      updateToggleAllButton();
+    };
+
+    const tw = document.createElement('div'); tw.className = 'lec-title-wrap';
+    tw.innerHTML = `<span class="lec-title">${lec.nameEn}</span><span class="lec-sub-meta">${lec.partIndices.length} أجزاء • ${lec.totalQuestions} سؤال (اضغط لفتح الأجزاء)</span>`;
+
+    const aw = document.createElement('div'); aw.className = 'lec-actions';
+    const pBtn = document.createElement('button'); pBtn.className = 'play-part-btn'; pBtn.type = 'button'; pBtn.innerHTML = '<i class="fas fa-play"></i> ابدأ';
+    pBtn.onclick = (e) => { e.stopPropagation(); launchParts(lec.partIndices); };
+
+    const pdfBtn = document.createElement('button'); pdfBtn.className = 'pdf-btn'; pdfBtn.type = 'button'; pdfBtn.title = 'تحميل المحاضرة كاملة PDF'; pdfBtn.innerHTML = '<i class="fas fa-file-pdf"></i>';
+    pdfBtn.onclick = (e) => { e.stopPropagation(); openPdfModal(lec.partIndices); };
+
+    const iBtn = document.createElement('button'); iBtn.className = 'info-btn'; iBtn.type = 'button'; iBtn.title = 'شرح المحاضرة'; iBtn.innerHTML = '<i class="fas fa-info-circle"></i>';
+    iBtn.onclick = (e) => { e.stopPropagation(); showExplanation(lec.origName); };
+
+    const cnt = document.createElement('span'); cnt.className = 'cnt'; cnt.textContent = lec.totalQuestions;
+    const expIc = document.createElement('i'); expIc.className = 'fas fa-chevron-down lec-expand-icon';
+
+    aw.appendChild(pBtn); aw.appendChild(pdfBtn); aw.appendChild(iBtn); aw.appendChild(cnt); aw.appendChild(expIc);
+    header.appendChild(cw); header.appendChild(tw); header.appendChild(aw);
+    header.onclick = () => { grp.classList.toggle('expanded'); updateExpandAllButton(); };
+
+    const partsWrap = document.createElement('div'); partsWrap.className = 'lecture-parts';
+    lec.partIndices.forEach(pIdx => {
+      const part = QUESTION_BANK[pIdx];
+      const div = document.createElement('div');
+      div.className = 'section-item active' + (part.isExamPart ? ' exam-part' : '');
+      div.dataset.idx = pIdx;
+
+      const pc = document.createElement('button'); pc.className = 'part-check-btn'; pc.type = 'button'; pc.innerHTML = '<i class="fas fa-check"></i>';
+      pc.onclick = (e) => { e.stopPropagation(); div.classList.toggle('active'); syncLectureHeaderState(lec.idx); updateToggleAllButton(); };
+
+      const nd = document.createElement('div'); nd.className = 'sec-title';
+      nd.innerHTML = `<span class="part-ar">${part.name}</span><span class="part-en">${part.nameEn}</span>`;
+      nd.onclick = () => { div.classList.toggle('active'); syncLectureHeaderState(lec.idx); updateToggleAllButton(); };
+
+      const pb = document.createElement('div'); pb.className = 'part-btns';
+      const cs = document.createElement('span'); cs.className = 'cnt'; cs.textContent = part.questions.length;
+      const sb = document.createElement('button'); sb.className = 'play-part-btn'; sb.type = 'button'; sb.innerHTML = '<i class="fas fa-play"></i> ابدأ';
+      sb.onclick = (e) => { e.stopPropagation(); launchParts([pIdx]); };
+      const pPdf = document.createElement('button'); pPdf.className = 'pdf-btn'; pPdf.type = 'button'; pPdf.title = 'تحميل الجزء ده PDF'; pPdf.innerHTML = '<i class="fas fa-file-pdf"></i>';
+      pPdf.onclick = (e) => { e.stopPropagation(); openPdfModal([pIdx]); };
+      const ib = document.createElement('button'); ib.className = 'info-btn'; ib.type = 'button'; ib.title = 'شرح المحاضرة'; ib.innerHTML = '<i class="fas fa-info-circle"></i>';
+      ib.onclick = (e) => { e.stopPropagation(); showExplanation(part.originalName); };
+
+      pb.appendChild(cs); pb.appendChild(sb); pb.appendChild(pPdf); pb.appendChild(ib);
+      div.appendChild(pc); div.appendChild(nd); div.appendChild(pb);
+      partsWrap.appendChild(div);
+    });
+
+    grp.appendChild(header); grp.appendChild(partsWrap);
+    wrap.appendChild(grp);
+  });
+  updateToggleAllButton();
+  updateExpandAllButton();
+}
+
+function toggleExpandAll(){
+  const grps = document.querySelectorAll('#section-list .lecture-group');
+  const allExp = Array.from(grps).every(g => g.classList.contains('expanded'));
+  grps.forEach(g => g.classList.toggle('expanded', !allExp));
+  updateExpandAllButton();
+}
+function updateExpandAllButton(){
+  const grps = document.querySelectorAll('#section-list .lecture-group');
+  const allExp = grps.length > 0 && Array.from(grps).every(g => g.classList.contains('expanded'));
+  const btn = document.getElementById('expandAllBtn');
+  if(btn) btn.textContent = allExp ? 'قفل الكل' : 'فتح الكل';
+}
+
+function toggleAllSections(){
+  const items=document.querySelectorAll('#section-list .section-item');
+  const allActive=Array.from(items).every(el=>el.classList.contains('active'));
+  items.forEach(el=>el.classList.toggle('active',!allActive));
+  LECTURES.forEach(l => syncLectureHeaderState(l.idx));
+  updateToggleAllButton();
+}
+function updateToggleAllButton(){
+  const items=document.querySelectorAll('#section-list .section-item');
+  const activeCount=document.querySelectorAll('#section-list .section-item.active').length;
+  const btn=document.getElementById('selectAllBtn');
+  if(btn)btn.textContent=(activeCount===items.length&&items.length>0)?'إلغاء الكل':'تحديد الكل';
+}
+
+function toggleOptions(t){
+  document.querySelectorAll('.sub-options').forEach(e=>e.classList.remove('show'));
+  const target=document.getElementById(t);if(target)target.classList.add('show');
+  document.querySelectorAll('.action-icon').forEach(e=>e.classList.remove('active'));
+  const activeIcon=document.querySelector(`.action-icon[data-target="${t}"]`);if(activeIcon)activeIcon.classList.add('active');
+}
+function closeAllOptions(){
+  document.querySelectorAll('.sub-options').forEach(e=>e.classList.remove('show'));
+  document.querySelectorAll('.action-icon').forEach(e=>e.classList.remove('active'));
+  const def=document.querySelector('.action-icon[data-target="modeOptions"]');if(def)def.classList.add('active');
+}
+function selectMode(m){state.mode=m;document.querySelectorAll('#modeOptions .action-btn').forEach(e=>{e.classList.toggle('active',e.dataset.mode===m)});closeAllOptions();}
+function selectOrder(o){state.order=o;document.querySelectorAll('#orderOptions .action-btn').forEach(e=>{e.classList.toggle('active',e.dataset.order===o)});closeAllOptions();}
+function selectTranslate(t){state.showTranslation=(t==='yes');document.querySelectorAll('#langOptions .action-btn').forEach(e=>{e.classList.toggle('active',e.dataset.translate===t)});closeAllOptions();}
+function selectTimer(s){state.timerSeconds=s;document.querySelectorAll('#timerOptions .action-btn').forEach(e=>{e.classList.toggle('active',parseInt(e.dataset.timer)===s)});closeAllOptions();}
+
+function toggleQuizTranslation(){
+  state.showTranslation = !state.showTranslation;
+  document.querySelectorAll('#langOptions .action-btn').forEach(e=>{
+    e.classList.toggle('active', (e.dataset.translate==='yes') === state.showTranslation);
+  });
+  renderQuestion();
+}
+
+function enterApp(){
+  try{
+    document.getElementById('main-screen').style.display='block';
+    buildSectionList();
+    updateHomeStats();
+    const savedTheme=safeGetLS('informatics_theme')||'light';
+    setTheme(savedTheme);
+    if(window.speechSynthesis){
+      window.speechSynthesis.getVoices();
+      window.speechSynthesis.onvoiceschanged=()=>{window.speechSynthesis.getVoices();maleEnglishVoice=null;};
+    }
+  }catch(err){
+    const wrap=document.getElementById('section-list');
+    if(wrap)wrap.innerHTML='<div style="color:#b86565;padding:10px;">خطأ في تحميل المحاضرات: '+err.message+'</div>';
+  }
+}
+
+function goHome(){stopTimer();document.getElementById('screen-quiz').classList.remove('active');document.getElementById('screen-results').classList.remove('active');document.getElementById('main-screen').style.display='block';updateHomeStats();}
+function quitQuiz(){if(confirm('متأكد تخرج؟')){stopTimer();goHome();}}
+function resetProgress(){if(confirm('متأكد تصفير التقدم؟')){safeRemoveLS(LS_KEY);updateHomeStats();}}
+function shuffleArray(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a;}
+
+function getQuizPartsList() {
+  const list = [], seen = new Set();
+  state.quizQuestions.forEach((q, idx) => {
+    if (!seen.has(q.sectionName)) {
+      seen.add(q.sectionName);
+      const sec = QUESTION_BANK.find(s => s.name === q.sectionName);
+      list.push({
+        key: q.sectionName,
+        label: sec ? sec.nameEn : q.sectionName,
+        firstIdx: idx,
+        count: state.quizQuestions.filter(x => x.sectionName === q.sectionName).length
+      });
+    }
+  });
+  return list;
+}
+
+function setupQuizPartNav() {
+  const nav = document.getElementById('quiz-part-nav'), sel = document.getElementById('quiz-part-select');
+  if (!nav || !sel) return;
+  const parts = getQuizPartsList();
+  if (parts.length <= 1 || state.mode !== 'practice') { nav.classList.add('hidden'); return; }
+  sel.innerHTML = '';
+  parts.forEach(p => {
+    const opt = document.createElement('option');
+    opt.value = p.key; opt.textContent = `${p.label} (${p.count})`;
+    sel.appendChild(opt);
+  });
+  sel.onchange = function() {
+    const k = this.value;
+    const t = state.quizQuestions.findIndex(q => q.sectionName === k);
+    if (t >= 0) { state.currentIndex = t; renderQuestion(); }
+  };
+  document.getElementById('btn-prev-part').onclick = () => jumpAdjPart(-1);
+  document.getElementById('btn-next-part').onclick = () => jumpAdjPart(1);
+  nav.classList.remove('hidden');
+}
+
+function jumpAdjPart(delta) {
+  const q = state.quizQuestions[state.currentIndex]; if (!q) return;
+  const parts = getQuizPartsList();
+  const pIdx = parts.findIndex(p => p.key === q.sectionName);
+  if (pIdx + delta >= 0 && pIdx + delta < parts.length) {
+    state.currentIndex = parts[pIdx + delta].firstIdx;
+    renderQuestion();
+  }
+}
+
+function syncQuizPartNav() {
+  const nav = document.getElementById('quiz-part-nav'), sel = document.getElementById('quiz-part-select');
+  if (!nav || nav.classList.contains('hidden')) return;
+  const q = state.quizQuestions[state.currentIndex]; if (!q) return;
+  sel.value = q.sectionName;
+  const parts = getQuizPartsList();
+  const pIdx = parts.findIndex(p => p.key === q.sectionName);
+  document.getElementById('btn-prev-part').disabled = (pIdx <= 0);
+  document.getElementById('btn-next-part').disabled = (pIdx < 0 || pIdx >= parts.length - 1);
+}
+
+function launchParts(idxs){
+  if(!idxs || !idxs.length){alert('اختار جزء واحد على الأقل!');return;}
+  let qs=[];
+  idxs.forEach(idx=>{
+    const sec=QUESTION_BANK[idx];
+    if(!sec)return;
+    sec.questions.forEach(q=>{
+      qs.push(Object.assign({},q,{sectionName:sec.name,options:q.options.map(o=>Object.assign({},o))}));
+    });
+  });
+  if(qs.length===0){alert('هذا الجزء لا يحتوي على أسئلة!');return;}
+  if(state.order==='random')qs=shuffleArray(qs);
+  state.quizQuestions=qs;state.currentIndex=0;state.correctCount=0;state.wrongCount=0;state.sessionMistakes=[];
+  state.questionStates=qs.map(()=>({selectedOption:null,answered:false,isCorrect:false,chosenIdxs:[]}));
+  document.getElementById('main-screen').style.display='none';
+  document.getElementById('screen-quiz').classList.add('active');
+  document.getElementById('screen-results').classList.remove('active');
+  const gridContainer=document.getElementById('questions-grid-container');
+  if(gridContainer)gridContainer.classList.remove('show');
+  setupQuizPartNav();
+  renderQuestion();
+}
+
+function startQuiz(){
+  const activeEls=document.querySelectorAll('#section-list .section-item.active');
+  if(activeEls.length===0){alert('اختار جزء واحد على الأقل!');return;}
+  launchParts(Array.from(activeEls).map(el=>parseInt(el.dataset.idx)));
+}
+
+function reviewMistakes(){
+  const p=loadProgress();const mistakeKeys=Object.keys(p.mistakes||{});
+  if(mistakeKeys.length===0){alert('مفيش أخطاء للمراجعة 🎉');return;}
+  let qs=[];
+  QUESTION_BANK.forEach(sec=>{sec.questions.forEach(q=>{const k=qid(sec.name,q.num);if(mistakeKeys.includes(k))qs.push(Object.assign({},q,{sectionName:sec.name,options:q.options.map(o=>Object.assign({},o))}));});});
+  if(qs.length===0){alert('مفيش أخطاء للمراجعة 🎉');return;}
+  state.quizQuestions=qs;state.currentIndex=0;state.correctCount=0;state.wrongCount=0;state.sessionMistakes=[];state.mode='practice';
+  state.questionStates=qs.map(()=>({selectedOption:null,answered:false,isCorrect:false,chosenIdxs:[]}));
+  document.getElementById('main-screen').style.display='none';
+  document.getElementById('screen-quiz').classList.add('active');
+  document.getElementById('screen-results').classList.remove('active');
+  const gridContainer=document.getElementById('questions-grid-container');
+  if(gridContainer)gridContainer.classList.remove('show');
+  setupQuizPartNav();
+  renderQuestion();
+}
+
+function startWeakSectionQuiz(){
+  const link=document.getElementById('weakLink');const idx=link.dataset.sectionIdx;if(idx===undefined)return;
+  launchParts([parseInt(idx)]);
+}
+
+function toggleQuestionsGrid(){
+  const gridContainer=document.getElementById('questions-grid-container');if(!gridContainer)return;
+  gridContainer.classList.toggle('show');
+  if(gridContainer.classList.contains('show'))renderGridButtons();
+}
+
+function renderGridButtons(){
+  const gridDiv=document.getElementById('q-grid-buttons');if(!gridDiv)return;
+  gridDiv.innerHTML='';
+  const groups=[], map=new Map();
+  state.quizQuestions.forEach((q,i)=>{
+    if(!map.has(q.sectionName)){
+      const sec=QUESTION_BANK.find(s=>s.name===q.sectionName);
+      const enTitle=sec?sec.nameEn:q.sectionName;
+      const g={title:enTitle,items:[]};
+      map.set(q.sectionName,g);
+      groups.push(g);
+    }
+    map.get(q.sectionName).items.push({q,i});
+  });
+  groups.forEach(grp=>{
+    const t=document.createElement('div');t.className='q-grid-group-title';t.textContent=grp.title;
+    gridDiv.appendChild(t);
+    const grid=document.createElement('div');grid.className='q-grid';
+    grp.items.forEach(item=>{
+      const q=item.q, i=item.i;
+      const btn=document.createElement('button');btn.className='grid-btn';
+      btn.textContent=(groups.length>1?q.num:i+1);
+      const st=state.questionStates[i];
+      if(q.isExam)btn.classList.add('exam-grid-btn');
+      if(i===state.currentIndex)btn.classList.add('current');
+      if(st&&st.answered)btn.classList.add(st.isCorrect?'answered-correct':'answered-wrong');
+      btn.onclick=()=>goToSpecificQuestion(i);
+      grid.appendChild(btn);
+    });
+    gridDiv.appendChild(grid);
+  });
+}
+
+function goToSpecificQuestion(targetIndex){
+  if(targetIndex<0||targetIndex>=state.quizQuestions.length)return;
+  state.currentIndex=targetIndex;renderQuestion();
+}
+
+function renderQuestion(){
+  const idx=state.currentIndex,q=state.quizQuestions[idx],st=state.questionStates[idx];
+  state.answered=st.answered;state.selectedOptionIdx=st.selectedOption;
+  const total=state.quizQuestions.length;
+  document.getElementById('quiz-position').innerHTML=`<i class="fas fa-question-circle"></i> ${idx+1} / ${total}`;
+  document.getElementById('quiz-score').innerHTML=`<i class="fas fa-check-circle" style="color:var(--success);"></i> ${state.correctCount} <i class="fas fa-times-circle" style="color:var(--danger);margin-right:4px;"></i> ${state.wrongCount}`;
+  document.getElementById('progress-bar').style.width=((idx)/total*100)+'%';
+
+  const qIsTF=isTFQuestion(q);
+  const tagEl=document.getElementById('q-section-tag');
+  const quizCard=document.getElementById('quiz-card');
+  let tagText=`<i class="fas fa-tag"></i> ${q.sectionName}`;
+  if(qIsTF)tagText+=` <span class="tf-badge">صواب / خطأ</span>`;
+  if(q.isExam)tagText+=` <span class="exam-badge">امتحانات</span>`;
+  tagEl.innerHTML=tagText;
+  tagEl.classList.toggle('exam-tag',!!q.isExam);
+  if(quizCard)quizCard.classList.toggle('exam-card',!!q.isExam);
+
+  const transBtn=document.getElementById('btn-toggle-trans');
+  if(transBtn){
+    transBtn.innerHTML=state.showTranslation?'<i class="fas fa-language"></i> ترجمة':'<i class="fas fa-language"></i> EN فقط';
+  }
+  const gridToggleBtn=document.getElementById('btn-toggle-grid');
+  const gridContainer=document.getElementById('questions-grid-container');
+  if(state.mode==='practice'){
+    if(gridToggleBtn)gridToggleBtn.style.display='inline-flex';
+    if(gridContainer&&gridContainer.classList.contains('show'))renderGridButtons();
+  }else{
+    if(gridToggleBtn)gridToggleBtn.style.display='none';
+    if(gridContainer)gridContainer.classList.remove('show');
+  }
+
+  const qEn=document.getElementById('q-en');
+  qEn.classList.toggle('exam-q',!!q.isExam);
+  wrapEnglishText(`${q.num}. ${q.en}`,qEn);
+  const qAr=document.getElementById('q-ar');
+  qAr.classList.toggle('exam-q-ar',!!q.isExam);
+  if(state.showTranslation){
+    qAr.textContent=q.ar||'جارٍ الترجمة...';
+    qAr.style.display='block';
+  }else{
+    qAr.textContent='';
+    qAr.style.display='none';
+  }
+
+  const opts=document.getElementById('options');opts.innerHTML='';
+  q.options.forEach((opt,i)=>{
+    const div=document.createElement('div');div.className='option';div.dataset.idx=i;
+    div.dataset.correct=opt.correct?'true':'false';
+    const topRow=document.createElement('div');topRow.className='opt-top-row';
+    const enDiv=document.createElement('div');enDiv.className='opt-en';wrapEnglishText(opt.en,enDiv);
+    const mark=document.createElement('span');mark.className='mark';
+    topRow.appendChild(enDiv);topRow.appendChild(mark);
+    const arDiv=document.createElement('div');arDiv.className='opt-ar';arDiv.textContent=opt.ar||'';arDiv.style.display=state.showTranslation&&opt.ar?'block':'none';
+    div.appendChild(topRow);div.appendChild(arDiv);
+    div.onclick=()=>onOptionClick(i);
+    opts.appendChild(div);
+  });
+
+  if(state.showTranslation){
+    if(!q._transDone){
+      ensureQuestionTranslated(q).then(()=>{
+        if(state.currentIndex!==idx || !state.showTranslation)return;
+        qAr.textContent=q.ar||'';
+        qAr.style.display=q.ar?'block':'none';
+        const optEls=opts.querySelectorAll('.option');
+        q.options.forEach((opt,i)=>{
+          if(optEls[i]){
+            const arEl=optEls[i].querySelector('.opt-ar');
+            if(arEl){
+              arEl.textContent=opt.ar||'';
+              arEl.style.display=opt.ar?'block':'none';
+            }
+          }
+        });
+      });
+    }
+    prefetchNextQuestions(idx);
+  }
+
+  if(st.answered){
+    const chosenIdxs=st.chosenIdxs;
+    document.querySelectorAll('.option').forEach(el=>{
+      const idxOpt=parseInt(el.dataset.idx);el.classList.add('disabled');
+      const isCorrectOption=el.dataset.correct==='true';
+      if(isCorrectOption){el.classList.add('correct');el.querySelector('.mark').textContent='✅';}
+      else if(chosenIdxs.includes(idxOpt)){el.classList.add('wrong');el.querySelector('.mark').textContent='❌';}
+      if(st.selectedOption===idxOpt)el.classList.add('selected');
+    });
+    const fb=document.getElementById('feedback');fb.classList.remove('hidden');
+    fb.className='feedback-box '+(st.isCorrect?'correct':'wrong');
+    let correctLabels='';
+    if(qIsTF){const cOpt=q.options.find(o=>o.correct);correctLabels=cOpt&&cOpt.en==='True'?'True (صح)':'False (غلط)';}
+    else{correctLabels=q.options.map(o=>o.correct?o.en:null).filter(Boolean).join('، ');}
+    fb.innerHTML=`<div class="fb-title">${st.isCorrect?'✅ صحيحة!':'❌ غلط'}</div>${!st.isCorrect?`<div><b>الصح:</b> ${correctLabels}</div>`:''}<div class="fb-explain">💡 ${q.explain_ar||''}</div>`;
+  }else{
+    document.getElementById('feedback').classList.add('hidden');document.getElementById('feedback').innerHTML='';
+  }
+
+  const nextBtn=document.getElementById('btn-next');const prevBtn=document.getElementById('btn-prev');
+  prevBtn.disabled=(idx===0);const isLast=idx===total-1;
+  const finishLabel=isLast?'إنهاء ✅':'التالي ⬅️';
+  if(state.mode==='test'){
+    nextBtn.disabled=(state.selectedOptionIdx===null);
+    nextBtn.innerHTML=`<i class="fas fa-arrow-left"></i> ${finishLabel}`;
+    nextBtn.onclick=()=>{
+      if(state.selectedOptionIdx===null)return;
+      if(!state.answered){
+        const q2=state.quizQuestions[state.currentIndex];let isCorrect=false;
+        if(isTFQuestion(q2)){const opt=document.querySelector(`.option[data-idx="${state.selectedOptionIdx}"]`);isCorrect=opt?opt.dataset.correct==='true':false;}
+        else{isCorrect=q2.options[state.selectedOptionIdx].correct;}
+        finalizeAnswer(isCorrect,[state.selectedOptionIdx]);
+      }
+      if(state.currentIndex<state.quizQuestions.length-1){state.currentIndex++;renderQuestion();}else{showResults();}
+    };
+  }else{
+    nextBtn.disabled=false;
+    nextBtn.innerHTML=isLast?`<i class="fas fa-flag-checkered"></i> إنهاء`:`<i class="fas fa-arrow-left"></i> التالي`;
+    nextBtn.onclick=()=>{
+      if(!state.answered){alert('يجب اختيار إجابة أولاً!');return;}
+      if(state.currentIndex<state.quizQuestions.length-1){state.currentIndex++;renderQuestion();}else{showResults();}
+    };
+  }
+  syncQuizPartNav();
+  if(!st.answered)startTimer();else stopTimer();
+}
+
+function onOptionClick(i){
+  if(state.answered)return;
+  state.selectedOptionIdx=i;
+  document.querySelectorAll('.option').forEach(el=>el.classList.remove('selected'));
+  document.querySelector(`.option[data-idx="${i}"]`).classList.add('selected');
+  if(state.mode==='test'){document.getElementById('btn-next').disabled=false;}
+  else{submitSingleAnswer(i);}
+}
+function submitSingleAnswer(i){
+  const q=state.quizQuestions[state.currentIndex];let isCorrect=false;
+  if(isTFQuestion(q)){const opt=document.querySelector(`.option[data-idx="${i}"]`);isCorrect=opt.dataset.correct==='true';}
+  else{isCorrect=!!q.options[i].correct;}
+  finalizeAnswer(isCorrect,[i]);
+}
+function finalizeAnswer(isCorrect,chosenIdxs){
+  stopTimer();state.answered=true;
+  const idx=state.currentIndex,st=state.questionStates[idx];
+  st.selectedOption=state.selectedOptionIdx;st.answered=true;st.isCorrect=isCorrect;st.chosenIdxs=chosenIdxs;
+  const q=state.quizQuestions[idx];if(isCorrect)state.correctCount++;else state.wrongCount++;
+  const p=loadProgress();const key=qid(q.sectionName,q.num);
+  p.attempted=p.attempted||{};p.mistakes=p.mistakes||{};
+  p.attempted[key]=isCorrect?'correct':'wrong';
+  if(isCorrect){delete p.mistakes[key];}else{p.mistakes[key]=true;}
+  saveProgress(p);
+  if(!isCorrect){state.sessionMistakes.push({q,chosenIdxs});}
+  renderQuestion();
+}
+function previousQuestion(){if(state.currentIndex>0){state.currentIndex--;renderQuestion();}}
+
+function showResults(){
+  stopTimer();document.getElementById('screen-quiz').classList.remove('active');
+  document.getElementById('screen-results').classList.add('active');
+  document.getElementById('mistakes-list-wrap').classList.add('hidden');
+  const total=state.quizQuestions.length,pct=total?Math.round((state.correctCount/total)*100):0;
+  document.getElementById('result-pct').textContent=pct+'%';
+  document.getElementById('score-circle').style.setProperty('--pct',pct);
+  document.getElementById('res-total').textContent=total;
+  document.getElementById('res-correct').textContent=state.correctCount;
+  document.getElementById('res-wrong').textContent=state.wrongCount;
+  document.getElementById('btn-show-mistakes').classList.toggle('hidden',state.sessionMistakes.length===0);
+}
+
+function showMistakesList(){
+  const wrap=document.getElementById('mistakes-list-wrap'),list=document.getElementById('mistakes-list');list.innerHTML='';
+  state.sessionMistakes.forEach(m=>{
+    const q=m.q;let yourAnswers='',correctAnswers='';
+    if(isTFQuestion(q)){
+      yourAnswers=m.chosenIdxs.map(i=>q.options[i]?.en||'').join('، ');
+      const cOpt=q.options.find(o=>o.correct);
+      correctAnswers=cOpt&&cOpt.en==='True'?'True (صح)':'False (غلط)';
+    }else{
+      yourAnswers=m.chosenIdxs.map(i=>q.options[i].en).join('، ');
+      correctAnswers=q.options.map(o=>o.correct?o.en:null).filter(Boolean).join('، ');
+    }
+    const div=document.createElement('div');div.className='mistake-item'+(q.isExam?' exam-mistake':'');
+    const toggleBtn=document.createElement('button');toggleBtn.className='mistake-toggle';toggleBtn.innerHTML='<i class="fas fa-eye"></i> عرض السؤال';
+    const detailDiv=document.createElement('div');detailDiv.className='mistake-detail';detailDiv.style.display='none';
+    const qHeader=document.createElement('div');qHeader.style.fontWeight='bold';qHeader.style.marginBottom='8px';qHeader.textContent=`${q.num}. ${q.en}`;detailDiv.appendChild(qHeader);
+    if(q.ar){
+      const qArHeader=document.createElement('div');qArHeader.style.color='var(--muted)';qArHeader.style.marginBottom='8px';qArHeader.style.direction='rtl';qArHeader.style.textAlign='right';qArHeader.textContent=q.ar;detailDiv.appendChild(qArHeader);
+    }
+    const optsDiv=document.createElement('div');
+    q.options.forEach((opt,i)=>{
+      const row=document.createElement('div');row.className='opt-row';
+      const label=document.createElement('span');label.className='opt-label';label.textContent=opt.en+(opt.ar?' — '+opt.ar:'');
+      const status=document.createElement('span');status.className='opt-status';
+      if(opt.correct){status.textContent='✅';status.style.color='var(--success)';}
+      else if(m.chosenIdxs.includes(i)){status.textContent='❌';status.style.color='var(--danger)';}
+      else{status.textContent='—';status.style.color='var(--muted)';}
+      row.appendChild(label);row.appendChild(status);optsDiv.appendChild(row);
+    });
+    detailDiv.appendChild(optsDiv);
+    const explainDiv=document.createElement('div');explainDiv.style.marginTop='8px';explainDiv.style.fontStyle='italic';explainDiv.style.color='var(--muted)';explainDiv.style.direction='rtl';explainDiv.style.textAlign='right';explainDiv.textContent=`💡 ${q.explain_ar||''}`;detailDiv.appendChild(explainDiv);
+    toggleBtn.onclick=()=>{const vis=detailDiv.style.display!=='none';detailDiv.style.display=vis?'none':'block';toggleBtn.innerHTML=vis?'<i class="fas fa-eye"></i> عرض السؤال':'<i class="fas fa-eye-slash"></i> إخفاء السؤال';};
+    div.innerHTML=`<div class="m-q">${q.num}. ${q.en}</div><div class="m-you">إجابتك: ${yourAnswers||'لم تجب'}</div><div class="m-correct">الصح: ${correctAnswers}</div>`;
+    div.appendChild(toggleBtn);div.appendChild(detailDiv);list.appendChild(div);
+  });
+  wrap.classList.remove('hidden');wrap.scrollIntoView({behavior:'smooth'});
+}
+
+function stopTimer(){if(state.timerInterval){clearInterval(state.timerInterval);state.timerInterval=null;}const b=document.getElementById('timer-badge');b.classList.add('hidden');b.classList.remove('warn','danger');}
+function startTimer(){stopTimer();if(!state.timerSeconds||state.timerSeconds<=0)return;const badge=document.getElementById('timer-badge');state.timeLeft=state.timerSeconds;badge.classList.remove('hidden','warn','danger');badge.innerHTML=`<i class="fas fa-hourglass-half"></i> ${state.timeLeft}`;state.timerInterval=setInterval(()=>{state.timeLeft--;if(state.timeLeft<=0){badge.innerHTML=`<i class="fas fa-hourglass-end"></i> 0`;stopTimer();onTimeUp();return;}badge.innerHTML=`<i class="fas fa-hourglass-half"></i> ${state.timeLeft}`;badge.classList.toggle('warn',state.timeLeft<=3&&state.timeLeft>1);badge.classList.toggle('danger',state.timeLeft<=1);},1000);}
+function onTimeUp(){if(state.answered)return;const chosen=state.selectedOptionIdx!==null?[state.selectedOptionIdx]:[];finalizeAnswer(false,chosen);}
+
+function getMaleEnglishVoice(){if(maleEnglishVoice)return maleEnglishVoice;const voices=window.speechSynthesis.getVoices();let v=voices.find(v=>v.lang==='en-US'&&v.name.toLowerCase().includes('male'))||voices.find(v=>v.lang==='en-GB'&&v.name.toLowerCase().includes('male'))||voices.find(v=>v.lang.startsWith('en')&&v.name.toLowerCase().includes('male'))||voices.find(v=>v.lang.startsWith('en'));maleEnglishVoice=v;return v;}
+function speakWord(word){if(!window.speechSynthesis)return;window.speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(word);u.lang='en-US';u.rate=.7;u.pitch=1;u.volume=1;const v=getMaleEnglishVoice();if(v)u.voice=v;window.speechSynthesis.speak(u);}
+
+function wrapEnglishText(text,container){
+  if(!container)return;
+  container.innerHTML='';
+  if(!text)return;
+  const tempDiv=document.createElement('div');
+  tempDiv.innerHTML=text;
+  function processNodes(node,target){
+    node.childNodes.forEach(child=>{
+      if(child.nodeType===Node.TEXT_NODE){
+        const words=child.textContent.split(' ');
+        words.forEach((word,idx)=>{
+          if(word.trim()===''){target.appendChild(document.createTextNode(' '));return;}
+          const span=document.createElement('span');span.className='word-en';span.textContent=word;
+          let pressTimer=null;
+          const startPress=()=>{pressTimer=setTimeout(()=>{speakWord(word.replace(/[^a-zA-Z]/g,''));span.classList.add('speaking');setTimeout(()=>span.classList.remove('speaking'),600);const hint=document.getElementById('speech-hint');hint.textContent=`🔊 ${word}`;hint.classList.add('show');setTimeout(()=>hint.classList.remove('show'),900);},800);};
+          const endPress=()=>{if(pressTimer){clearTimeout(pressTimer);pressTimer=null;}};
+          span.addEventListener('pointerdown',startPress);span.addEventListener('pointerup',endPress);span.addEventListener('pointerleave',endPress);
+          span.addEventListener('touchstart',startPress,{passive:true});span.addEventListener('touchend',endPress,{passive:true});
+          target.appendChild(span);
+          if(idx<words.length-1)target.appendChild(document.createTextNode(' '));
+        });
+      }else if(child.nodeType===Node.ELEMENT_NODE){
+        const clone=child.cloneNode(false);target.appendChild(clone);processNodes(child,clone);
+      }
+    });
+  }
+  processNodes(tempDiv,container);
+}
+
+// ==========================================
+// PDF Export & Print System (10 Questions/Page)
+// ==========================================
+const QUESTIONS_PER_PAGE = 10;
+let pdfTargetSections = [], pdfGenerating = false, pdfCancelRequested = false;
+
+function escHtml(s) {
+  return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+}
+
+function getMatchedLectureTitle(indices) {
+  for (let i = 0; i < LECTURES.length; i++) {
+    const gIdxs = LECTURES[i].partIndices;
+    if (gIdxs.length === indices.length && gIdxs.every((v, k) => v === indices[k])) {
+      return LECTURES[i].nameEn;
+    }
+  }
+  return '';
+}
+
+function getPdfSelectionTitle(indices) {
+  const lecTitle = getMatchedLectureTitle(indices);
+  if (lecTitle) return lecTitle;
+  if (indices.length === 1 && QUESTION_BANK[indices[0]]) {
+    const s = QUESTION_BANK[indices[0]];
+    return `${s.name} — ${s.nameEn}`;
+  }
+  return `عدد ${indices.length} أجزاء مختارة`;
+}
+
+function getPdfFileName(indices) {
+  const lecTitle = getMatchedLectureTitle(indices);
+  if (lecTitle) return (lecTitle.replace(/[^a-zA-Z0-9]+/g, '_').replace(/^_+|_+$/g, '') || 'Nursing_Informatics_QBank') + '.pdf';
+  if (indices.length === 1 && QUESTION_BANK[indices[0]]) {
+    const slug = QUESTION_BANK[indices[0]].nameEn.replace(/[^a-zA-Z0-9]+/g, '_').replace(/^_+|_+$/g, '');
+    return (slug || 'Nursing_Informatics_Part') + '.pdf';
+  }
+  return `Nursing_Informatics_QBank_${indices.length}_Parts.pdf`;
+}
+
+function openPdfModalForSelected() {
+  const activeEls = document.querySelectorAll('#section-list .section-item.active');
+  if (!activeEls.length) { alert('اختار جزء واحد على الأقل لتحميله!'); return; }
+  openPdfModal(Array.from(activeEls).map(el => parseInt(el.dataset.idx)));
+}
+
+function openPdfModal(sectionIndices) {
+  if (pdfGenerating) return;
+  pdfTargetSections = sectionIndices.slice();
+  const totalQ = pdfTargetSections.reduce((sum, idx) => sum + QUESTION_BANK[idx].questions.length, 0);
+  document.getElementById('pdfModalTargetInfo').innerHTML =
+    `<b>المحتوى:</b> ${escHtml(getPdfSelectionTitle(pdfTargetSections))}<br><b>إجمالي الأسئلة:</b> ${totalQ} سؤال`;
+  document.getElementById('pdfIncludeArabic').checked = state.showTranslation;
+  document.getElementById('pdfProgressWrap').classList.remove('show');
+  document.getElementById('pdfProgressFill').style.width = '0%';
+  document.getElementById('btnDirectPdf').disabled = false;
+  document.getElementById('btnPrintPdf').disabled = false;
+  document.getElementById('btnCancelPdf').classList.add('hidden');
+  document.getElementById('pdfModal').classList.add('show');
+}
+
+function closePdfModal() {
+  if (pdfGenerating) return;
+  document.getElementById('pdfModal').classList.remove('show');
+}
+
+function cancelPdfGeneration() {
+  pdfCancelRequested = true;
+  document.getElementById('pdfProgressText').textContent = 'جارٍ الإلغاء...';
+}
+
+function setPdfBusyUI(busy) {
+  pdfGenerating = busy;
+  document.getElementById('btnDirectPdf').disabled = busy;
+  document.getElementById('btnPrintPdf').disabled = busy;
+  document.getElementById('btnCancelPdf').classList.toggle('hidden', !busy);
+  document.getElementById('pdfProgressWrap').classList.toggle('show', busy);
+}
+
+function getPdfOptions() {
+  const mode = (document.querySelector('input[name="pdfAnswerMode"]:checked') || {}).value || 'solved';
+  const includeArabic = document.getElementById('pdfIncludeArabic').checked;
+  return { mode, includeArabic };
+}
+
+function collectPdfItems(indices) {
+  const items = [], multi = indices.length > 1;
+  let globalNum = 1;
+  indices.forEach(sIdx => {
+    const sec = QUESTION_BANK[sIdx];
+    if (!sec) return;
+    sec.questions.forEach((q, qIdx) => {
+      items.push({ q, num: multi ? globalNum : q.num, isFirstInPart: (multi && qIdx === 0), part: sec });
+      globalNum++;
+    });
+  });
+  return items;
+}
+
+async function preparePdfTranslations(items, includeArabic) {
+  if (!includeArabic) return;
+  const pending = items.filter(it => !it.q._transDone);
+  if (!pending.length) return;
+  const progText = document.getElementById('pdfProgressText');
+  const progFill = document.getElementById('pdfProgressFill');
+  const BATCH = 6;
+  for (let i = 0; i < pending.length; i += BATCH) {
+    if (pdfCancelRequested) return;
+    const chunk = pending.slice(i, i + BATCH);
+    progText.textContent = `جارٍ ترجمة الأسئلة (${Math.min(i + BATCH, pending.length)} / ${pending.length})...`;
+    progFill.style.width = Math.round(((i + chunk.length) / pending.length) * 35) + '%';
+    await Promise.race([
+      Promise.all(chunk.map(it => ensureQuestionTranslated(it.q))),
+      new Promise(r => setTimeout(r, 3000))
+    ]);
+  }
+}
+
+function buildPdfHeaderHtml(title, totalQ, mode) {
+  const mLabel = mode === 'solved' ? 'محلول بالشرح' : (mode === 'exam_key' ? 'امتحان + مفتاح إجابة' : 'امتحان فقط');
+  return `<div class="pdf-doc-header"><div><h2>${escHtml(title)}</h2></div><div class="pdf-meta">الأسئلة: ${totalQ} | ${mLabel} | MR. YASSIN THARWAT</div></div>`;
+}
+
+function buildPdfPartBannerHtml(part) {
+  return `<div class="pdf-part-banner"><div class="pb-en">${escHtml(part.nameEn)}</div><div class="pb-ar">${escHtml(part.name)} (${part.questions.length})</div></div>`;
+}
+
+function buildPdfQuestionHtml(q, displayNum, opts) {
+  const isSolved = (opts.mode === 'solved'), qTF = isTFQuestion(q);
+  const tag = (qTF ? '<span class="pdf-q-tag-inline">T/F</span>' : '') + (q.isExam ? '<span class="pdf-q-tag-inline" style="background:#fef3c7;color:#92400e;">Exam</span>' : '');
+  let html = `<div class="pdf-q-card${q.isExam ? ' pdf-exam-card' : ''}"><div class="pdf-q-en">${displayNum}. ${escHtml(q.en)}${tag}</div>`;
+  if (opts.includeArabic && q.ar) html += `<div class="pdf-q-ar">${escHtml(q.ar)}</div>`;
+  html += `<div class="pdf-opts${qTF ? ' pdf-opts-tf' : ''}">`;
+  (q.options || []).forEach(o => {
+    const cls = (isSolved && o.correct) ? 'pdf-opt correct' : 'pdf-opt';
+    const mark = (isSolved && o.correct) ? ' ✓' : '';
+    html += `<div class="${cls}"><div class="pdf-opt-en">${escHtml(o.en)}${mark}</div>${(opts.includeArabic && o.ar) ? `<div class="pdf-opt-ar">${escHtml(o.ar)}</div>` : ''}</div>`;
+  });
+  html += '</div>';
+  if (isSolved && q.explain_ar) html += `<div class="pdf-explain">💡 ${escHtml(q.explain_ar)}</div>`;
+  html += '</div>';
+  return html;
+}
+
+function getShortAnswerLabel(q) {
+  if (isTFQuestion(q)) {
+    const t = (q.options || []).find(o => o.correct);
+    return t && /^true$/i.test(t.en.trim()) ? 'T' : 'F';
+  }
+  const idx = (q.options || []).findIndex(o => o.correct);
+  return idx < 0 ? '-' : (['A', 'B', 'C', 'D'][idx] || String(idx + 1));
+}
+
+function buildTenPerPageHtmlList(items, titleName, opts) {
+  const pages = [];
+  for (let start = 0; start < items.length; start += QUESTIONS_PER_PAGE) {
+    const chunk = items.slice(start, start + QUESTIONS_PER_PAGE);
+    let inner = (start === 0 ? buildPdfHeaderHtml(titleName, items.length, opts.mode) : '') + '<div class="pdf-q-grid">';
+    chunk.forEach(it => {
+      if (it.isFirstInPart) inner += buildPdfPartBannerHtml(it.part);
+      inner += buildPdfQuestionHtml(it.q, it.num, opts);
+    });
+    inner += '</div>';
+    pages.push(inner);
+  }
+  if (opts.mode === 'exam_key' && items.length > 0) {
+    let keyHtml = '<div class="pdf-key-title">مفتاح الإجابات (Answer Key)</div><div class="pdf-key-grid">';
+    items.forEach(it => { keyHtml += `<div class="pdf-key-item">${it.num}: ${escHtml(getShortAnswerLabel(it.q))}</div>`; });
+    keyHtml += '</div>';
+    pages.push(keyHtml);
+  }
+  return pages;
+}
+
+async function generateDirectPdf() {
+  if (!pdfTargetSections.length) return;
+  if (typeof html2canvas === 'undefined' || !window.jspdf || !window.jspdf.jsPDF) {
+    alert('مكتبة إنشاء PDF المباشر غير متاحة بدون نت. هيتم فتح الطباعة والحفظ كـ PDF من المتصفح.');
+    await printAsPdf();
+    return;
+  }
+  const opts = getPdfOptions();
+  const items = collectPdfItems(pdfTargetSections);
+  const titleName = getPdfSelectionTitle(pdfTargetSections);
+  pdfCancelRequested = false;
+  setPdfBusyUI(true);
+
+  const progText = document.getElementById('pdfProgressText');
+  const progFill = document.getElementById('pdfProgressFill');
+  progText.textContent = 'جارٍ تجهيز الصفحات (10 أسئلة/صفحة)...';
+  progFill.style.width = '10%';
+
+  if (opts.includeArabic) {
+    await preparePdfTranslations(items, true);
+    if (pdfCancelRequested) { setPdfBusyUI(false); return; }
+  }
+
+  const pagesHtml = buildTenPerPageHtmlList(items, titleName, opts);
+  const staging = document.createElement('div');
+  staging.style.cssText = 'position:fixed;left:-12000px;top:0;width:1400px;background:#fff;z-index:-1;';
+  document.body.appendChild(staging);
+  const box = document.createElement('div');
+  box.className = 'pdf-page-box';
+  staging.appendChild(box);
+
+  try {
+    const jsPDF = window.jspdf.jsPDF;
+    const pdf = new jsPDF({ orientation: 'p', unit: 'mm', format: 'a4' });
+    const total = pagesHtml.length;
+    for (let p = 0; p < total; p++) {
+      if (pdfCancelRequested) { setPdfBusyUI(false); return; }
+      progText.textContent = `جارٍ إنشاء صفحة ${p + 1} من ${total}...`;
+      progFill.style.width = (35 + Math.round(((p + 1) / total) * 60)) + '%';
+      box.innerHTML = pagesHtml[p] + `<div class="pdf-page-footer"><span>صفحة ${p + 1} من ${total}</span><span>Created by MR. YASSIN THARWAT</span></div>`;
+      await new Promise(r => setTimeout(r, 15));
+      const canvas = await html2canvas(box, { scale: 1.5, useCORS: true, backgroundColor: '#ffffff', logging: false, windowWidth: 1400 });
+      const imgData = canvas.toDataURL('image/jpeg', 0.88);
+      const pageW = 210, pageH = 297;
+      let imgW = pageW, imgH = (canvas.height * imgW) / canvas.width, x = 0;
+      if (imgH > pageH) {
+        const ratio = pageH / imgH;
+        imgH = pageH; imgW = pageW * ratio; x = (pageW - imgW) / 2;
+      }
+      if (p > 0) pdf.addPage();
+      pdf.addImage(imgData, 'JPEG', x, 0, imgW, imgH);
+    }
+    progFill.style.width = '100%';
+    progText.textContent = `تم تجهيز الملف (${total} صفحات)!`;
+    pdf.save(getPdfFileName(pdfTargetSections));
+    setTimeout(() => { setPdfBusyUI(false); closePdfModal(); }, 500);
+  } catch (err) {
+    alert('حصل خطأ: ' + err.message);
+    setPdfBusyUI(false);
+    await printAsPdf();
+  } finally {
+    if (staging.parentNode) staging.parentNode.removeChild(staging);
+  }
+}
+
+async function printAsPdf() {
+  if (!pdfTargetSections.length) return;
+  const opts = getPdfOptions();
+  const items = collectPdfItems(pdfTargetSections);
+  const titleName = getPdfSelectionTitle(pdfTargetSections);
+
+  if (opts.includeArabic && items.some(it => !it.q._transDone)) {
+    pdfCancelRequested = false;
+    setPdfBusyUI(true);
+    await preparePdfTranslations(items, true);
+    setPdfBusyUI(false);
+    if (pdfCancelRequested) return;
+  }
+
+  const pagesHtml = buildTenPerPageHtmlList(items, titleName, opts);
+  const total = pagesHtml.length;
+  const fullHtml = pagesHtml.map((pageContent, p) =>
+    `<div class="pdf-print-page"><div class="pdf-page-box">${pageContent}<div class="pdf-page-footer"><span>صفحة ${p + 1} من ${total}</span><span>Created by MR. YASSIN THARWAT</span></div></div></div>`
+  ).join('');
+  document.getElementById('print-area').innerHTML = fullHtml;
+  document.getElementById('pdfModal').classList.remove('show');
+  setTimeout(() => { window.print(); }, 150);
+}
+
+document.addEventListener('click',function(e){const btn=e.target.closest('.big-btn');if(!btn)return;const rect=btn.getBoundingClientRect();const ripple=document.createElement('span');ripple.className='ripple';const size=Math.max(rect.width,rect.height);ripple.style.width=ripple.style.height=size+'px';ripple.style.left=(e.clientX-rect.left-size/2)+'px';ripple.style.top=(e.clientY-rect.top-size/2)+'px';btn.appendChild(ripple);setTimeout(()=>ripple.remove(),500);});
+
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', enterApp);
+} else {
+  enterApp();
+}
+</script>
+<script>
+(function () {
+  const targetName = "المحاضرة 5: Nursing Informatics Trends";
+
+  // إزالة المحاضرة الخامسة وأسئلتها من البيانات الأساسية
+  const lecIdx = ORIGINAL_BANK.findIndex(
+    sec => sec.name === targetName || sec.shortName === "المحاضرة 5"
+  );
+  if (lecIdx !== -1) {
+    ORIGINAL_BANK.splice(lecIdx, 1);
+  }
+
+  // إزالة ملخص المحاضرة الخامسة
+  if (typeof LECTURE_SUMMARIES !== "undefined" && LECTURE_SUMMARIES[targetName]) {
+    delete LECTURE_SUMMARIES[targetName];
+  }
+
+  // إعادة بناء بنك الأسئلة والمحاضرات بدون المحاضرة الخامسة
+  const rebuilt = buildStructuredBank(ORIGINAL_BANK);
+  QUESTION_BANK.length = 0;
+  QUESTION_BANK.push(...rebuilt.parts);
+
+  LECTURES.length = 0;
+  LECTURES.push(...rebuilt.lectures);
+
+  // تحديث الواجهة والإحصائيات
+  if (typeof closeExplanation === "function") {
+    closeExplanation();
+  }
+  buildSectionList();
+  updateHomeStats();
+})();
+</script>
+</body>
+</html>
+
